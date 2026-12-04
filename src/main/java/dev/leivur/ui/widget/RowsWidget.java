@@ -10,6 +10,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
+import dev.leivur.ui.a11y.Narration;
 import net.minecraft.client.gui.narration.NarratedElementType;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.input.KeyEvent;
@@ -279,8 +280,18 @@ public abstract class RowsWidget<R> extends AbstractWidget {
         else scroller.ensureVisible(cursor * rowH, rowH);
     }
 
+    /** What a screen reader says for a row. Subclasses describe their own content. */
+    protected Component describe(R row) {
+        return Component.empty();
+    }
+
     @Override
     protected void updateWidgetNarration(NarrationElementOutput out) {
         out.add(NarratedElementType.TITLE, Component.literal("List, " + rows.size() + " rows"));
+        if (cursor >= 0 && cursor < rows.size()) {
+            out.add(NarratedElementType.POSITION, Narration.position(cursor, rows.size()));
+            Component text = describe(rows.get(cursor));
+            if (!text.getString().isEmpty()) out.add(NarratedElementType.HINT, text);
+        }
     }
 }

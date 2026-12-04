@@ -1,6 +1,8 @@
 package dev.leivur.ui.overlay;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import dev.leivur.ui.layout.Rect;
+import dev.leivur.ui.logic.FocusRing;
 import dev.leivur.ui.logic.SlotGridModel;
 import dev.leivur.ui.theme.Palette;
 import dev.leivur.ui.theme.ThemeRegistry;
@@ -8,6 +10,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.narration.NarratedElementType;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
+import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 
@@ -28,6 +31,7 @@ public final class SlotGrid extends AbstractWidget {
     private final int gap;
     private final CellPainter painter;
     private final Runnable onChange;
+    private final FocusRing focus;
 
     public SlotGrid(int x, int y, int cell, int gap, SlotGridModel model, CellPainter painter, Runnable onChange) {
         super(x, y, model.bounds(0, 0, cell, gap).w(), model.bounds(0, 0, cell, gap).h(), Component.empty());
@@ -36,6 +40,7 @@ public final class SlotGrid extends AbstractWidget {
         this.gap = gap;
         this.painter = painter;
         this.onChange = onChange;
+        this.focus = new FocusRing(model.size(), model.columns());
     }
 
     /** Off cells are plain; on cells (state 1) are filled with the accent; further states use the given colors. */
@@ -66,11 +71,17 @@ public final class SlotGrid extends AbstractWidget {
         for (int i = 0; i < model.size(); i++) {
             painter.paint(g, model.cellRect(area, cell, gap, i), i, model.get(i), i == hover);
         }
+        if (isFocused() && focus.index() >= 0) {
+            Rect r = model.cellRect(area, cell, gap, focus.index());
+            g.outline(r.x() - 1, r.y() - 1, r.w() + 2, r.h() + 2, ThemeRegistry.current().palette().accent());
+        }
     }
 
     @Override
     public void onClick(MouseButtonEvent event, boolean doubleClick) {
-        if (model.beginPaint(model.cellAt(area(), cell, gap, event.x(), event.y()))) onChange.run();
+        int hit = model.cellAt(area(), cell, gap, event.x(), event.y());
+        if (hit >= 0) focus.set(hit);
+        if (model.beginPaint(hit)) onChange.run();
     }
 
     @Override
@@ -83,8 +94,32 @@ public final class SlotGrid extends AbstractWidget {
         model.endPaint();
     }
 
+    /** Arrows move the cursor cell; Space or Enter advances its state. */
+    @Override
+    public boolean keyPressed(KeyEvent event) {
+        int k = event.key();
+        int dx = k == InputConstants.KEY_RIGHT ? 1 : k == InputConstants.KEY_LEFT ? -1 : 0;
+        int dy = k == InputConstants.KEY_DOWN ? 1 : k == InputConstants.KEY_UP ? -1 : 0;
+        if (dx != 0 || dy != 0) {
+            focus.arrow(dx, dy);
+            return true;
+        }
+        if (k == InputConstants.KEY_SPACE || k == InputConstants.KEY_RETURN || k == InputConstants.KEY_NUMPADENTER) {
+            int i = focus.index();
+            if (model.beginPaint(i)) onChange.run();
+            model.endPaint();
+            return true;
+        }
+        return super.keyPressed(event);
+    }
+
     @Override
     protected void updateWidgetNarration(NarrationElementOutput out) {
         out.add(NarratedElementType.TITLE, Component.literal(model.columns() + " by " + model.rows() + " slot grid"));
+        int i = focus.index();
+        if (i >= 0) {
+            out.add(NarratedElementType.POSITION, Component.literal("column " + (i % model.columns() + 1)
+                    + ", row " + (i / model.columns() + 1) + ", state " + model.get(i)));
+        }
     }
 }

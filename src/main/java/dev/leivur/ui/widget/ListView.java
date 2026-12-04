@@ -105,6 +105,18 @@ public final class ListView<T> extends RowsWidget<ListModel.Row<T>> {
         return new Rect(row.x() + PAD, row.centerY() - CHECK / 2, CHECK, CHECK);
     }
 
+    @Override
+    protected Component describe(ListModel.Row<T> row) {
+        if (row instanceof ListModel.Group<T> grp) {
+            return Component.empty().append(cfg.groupLabel.apply(grp.id()))
+                    .append(", " + grp.count() + " items, " + (grp.collapsed() ? "collapsed" : "expanded"));
+        }
+        T item = ((ListModel.Item<T>) row).item();
+        Component out = Component.empty().append(cfg.title.apply(item));
+        if (cfg.subtitle != null) out = out.copy().append(", ").append(cfg.subtitle.apply(item));
+        return out;
+    }
+
     // ---- rendering ------------------------------------------------------------------------------------------
 
     @Override

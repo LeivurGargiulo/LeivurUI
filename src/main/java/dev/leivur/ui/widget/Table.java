@@ -95,6 +95,16 @@ public final class Table<T> extends RowsWidget<T> {
     }
 
     @Override
+    protected Component describe(T row) {
+        net.minecraft.network.chat.MutableComponent out = Component.empty();
+        for (int i = 0; i < columns.size(); i++) {
+            if (i > 0) out.append(", ");
+            out.append(columns.get(i).title()).append(" ").append(columns.get(i).cell().apply(row));
+        }
+        return out;
+    }
+
+    @Override
     protected void renderRow(GuiGraphicsExtractor g, Font font, T row, Rect r, boolean hovered, boolean cursor, Palette p) {
         if (hovered) g.fill(r.x(), r.y(), r.right(), r.bottom(), Colors.withAlpha(p.rowHover(), 0x28));
         List<Rect> cells = cells(r);

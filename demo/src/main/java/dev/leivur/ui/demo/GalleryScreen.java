@@ -156,6 +156,9 @@ public class GalleryScreen extends LeivurScreen {
         Rect info = col.next(bh);
         addRenderableWidget(new net.minecraft.client.gui.components.StringWidget(info.x(), info.y(), w, bh,
                 Component.literal("GUI scale " + win.getGuiScale() + ", largest that fits 427x240: " + max), font));
+        Rect chk = col.next(bh);
+        addRenderableWidget(Widgets.plain(chk.x(), chk.y(), w, Component.literal("Accessibility checklist"), null,
+                b -> open(new A11yScreen(this))));
         Rect hint = col.next(bh);
         addRenderableWidget(new net.minecraft.client.gui.components.StringWidget(hint.x(), hint.y(), w, bh,
                 Component.literal("Tab / Shift+Tab move focus; arrows work in lists and tabs."), font));
