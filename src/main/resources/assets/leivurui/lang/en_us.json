@@ -1,3 +1,7 @@
 {
-  "leivurui.color.title": "Pick a color"
+  "leivurui.color.title": "Pick a color",
+  "leivurui.config.search": "Search options...",
+  "leivurui.config.reset": "Reset to default",
+  "leivurui.config.reset_all": "Reset all",
+  "leivurui.config.no_match": "No options match"
 }

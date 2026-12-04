@@ -31,7 +31,7 @@ public class GalleryScreen extends LeivurScreen {
 
     private static final List<String> FRUIT = List.of("Apple", "Apricot", "Banana", "Blueberry", "Cherry", "Grape",
             "Lemon", "Mango", "Orange", "Peach", "Pear", "Plum", "Strawberry", "Watermelon");
-    private static final List<String> TAB_NAMES = List.of("Basics", "Pickers", "Theme");
+    private static final List<String> TAB_NAMES = List.of("Basics", "Pickers", "Config", "Theme");
 
     // Demo state survives reopening so you can check that values persist.
     private static int tab = 0;
@@ -62,6 +62,7 @@ public class GalleryScreen extends LeivurScreen {
         switch (tab) {
             case 0 -> basics(col, l.width(), bh);
             case 1 -> pickers(col, l.width(), bh);
+            case 2 -> config(col, l.width(), bh);
             default -> theme(col, l.width(), bh);
         }
         addDoneButton();
@@ -100,6 +101,13 @@ public class GalleryScreen extends LeivurScreen {
                 search, v -> search = v));
     }
 
+    private void config(Column col, int w, int bh) {
+        Rect r = col.next(bh);
+        addRenderableWidget(Widgets.plain(r.x(), r.y(), w, Component.literal("Open demo config screen"),
+                Component.literal("ConfigBuilder: sections, search, scroll, per-option reset"),
+                b -> open(DemoConfig.screen(this))));
+    }
+
     private void theme(Column col, int w, int bh) {
         Rect r = col.next(bh);
         addRenderableWidget(Widgets.plain(r.x(), r.y(), w, Component.literal("Theme: " + ThemeRegistry.current().id()), null,
@@ -125,7 +133,7 @@ public class GalleryScreen extends LeivurScreen {
         UiLayout l = layout();
         Rect area = contentArea();
         int bh = theme().buttonHeight();
-        int top = area.y() + bh + 8 + (bh + 4) * (tab == 2 ? 1 : tab == 1 ? 3 : 5) + 4;
+        int top = area.y() + bh + 8 + (bh + 4) * (tab == 3 || tab == 2 ? 1 : tab == 1 ? 3 : 5) + 4;
         Rect below = new Rect(l.left(), top, l.width(), Math.max(0, area.bottom() - top));
         if (tab == 1) {
             List<String> shown = FRUIT.stream().filter(f -> Search.matches(search, f)).toList();
@@ -134,7 +142,7 @@ public class GalleryScreen extends LeivurScreen {
             g.text(font, "Picked: " + fruit + "   Color: #" + String.format("%06X", color), below.x(),
                     below.y() + 30, palette().text());
         }
-        if (tab == 2) {
+        if (tab == 3) {
             int gap = 12;
             int cellW = (below.w() - gap * 3) / 4;
             List<Swatch> sw = swatches();

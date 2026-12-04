@@ -57,7 +57,7 @@ Each phase ends with a build, tests green and a demo screen Lei can look at.
 - All widgets: focus, hover, disabled and narration states. Tooltips hook in here.
 - Demo: widget gallery page.
 
-### Phase 3 — Config / ModMenu
+### Phase 3 — Config / ModMenu (DONE)
 - `ConfigBuilder`: declarative API, e.g. `.section("General").toggle(...).slider(...).dropdown(...)`, bound to getters/setters. Builds a `ConfigScreen` with sections, search and reset to default.
 - `ModMenu` helper: one line to register `ConfigScreen` as the mod's config screen.
 - Replaces the OptionsScreen/SettingsScreen duplicated across 6 mods (migration is later, not in this plan).

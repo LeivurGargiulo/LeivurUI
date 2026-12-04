@@ -8,6 +8,9 @@ base.archivesName = "leivurui-demo"
 
 repositories {
     mavenCentral()
+    maven("https://maven.terraformersmc.com/releases/") {
+        content { includeGroupAndSubgroups("com.terraformersmc") }
+    }
 }
 
 dependencies {
@@ -15,6 +18,8 @@ dependencies {
     implementation("net.fabricmc:fabric-loader:${property("deps.fabric_loader")}")
     implementation("net.fabricmc.fabric-api:fabric-api:${property("deps.fabric_api")}")
     implementation(project(":"))
+    compileOnly("com.terraformersmc:modmenu:${property("deps.modmenu")}")
+    runtimeOnly("com.terraformersmc:modmenu:${property("deps.modmenu")}")
 }
 
 java {

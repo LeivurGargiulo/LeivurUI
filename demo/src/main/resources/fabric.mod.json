@@ -12,6 +12,9 @@
   "entrypoints": {
     "client": [
       "dev.leivur.ui.demo.DemoClient"
+    ],
+    "modmenu": [
+      "dev.leivur.ui.demo.DemoModMenu"
     ]
   },
   "depends": {

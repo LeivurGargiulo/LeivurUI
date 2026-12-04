@@ -56,8 +56,12 @@ public final class Dropdown<T> extends Screen {
         Component current = options.stream().filter(o -> o.value().equals(selected)).map(Option::label).findFirst()
                 .orElse(Component.empty());
         Component text = Component.empty().append(prefix).append(current).append(" ▾");
-        return Button.builder(text, b -> Minecraft.getInstance()
-                .setScreenAndShow(new Dropdown<>(owner, x, y, w, h, options, selected, onSelect))).bounds(x, y, w, h).build();
+        // Read the position when pressed: scrolling lists move the button after it is created.
+        Button[] self = new Button[1];
+        self[0] = Button.builder(text, b -> Minecraft.getInstance().setScreenAndShow(
+                new Dropdown<>(owner, self[0].getX(), self[0].getY(), self[0].getWidth(), self[0].getHeight(), options,
+                        selected, onSelect))).bounds(x, y, w, h).build();
+        return self[0];
     }
 
     @Override
