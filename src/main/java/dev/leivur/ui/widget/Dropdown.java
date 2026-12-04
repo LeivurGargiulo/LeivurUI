@@ -82,7 +82,7 @@ public final class Dropdown<T> extends Screen {
     private void choose(int index) {
         // Apply first: showing the parent rebuilds its widgets from the state the callback changes.
         if (index >= 0 && index < options.size()) onSelect.accept(options.get(index).value());
-        minecraft.setScreenAndShow(parent);
+        if (minecraft.gui.screen() == this) minecraft.setScreenAndShow(parent);
     }
 
     @Override

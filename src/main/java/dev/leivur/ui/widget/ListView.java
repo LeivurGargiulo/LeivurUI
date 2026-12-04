@@ -1,5 +1,6 @@
 package dev.leivur.ui.widget;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import dev.leivur.ui.layout.Insets;
 import dev.leivur.ui.layout.Rect;
 import dev.leivur.ui.layout.Row;
@@ -197,7 +198,7 @@ public final class ListView<T> extends RowsWidget<ListModel.Row<T>> {
 
     @Override
     protected void clickRow(int index, ListModel.Row<T> row, Rect r, MouseButtonEvent event) {
-        if (event.button() != 0) return;
+        if (event.button() != InputConstants.MOUSE_BUTTON_LEFT) return;
         double mx = event.x();
         double my = event.y();
         if (row instanceof ListModel.Group<T> grp) {

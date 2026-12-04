@@ -69,6 +69,14 @@ public abstract class Modal extends Screen {
         super.extractRenderState(g, mouseX, mouseY, partial);
     }
 
+    /**
+     * Back to the parent, unless a callback already opened another screen (a wizard, a follow-up dialog): that one
+     * must stay on top.
+     */
+    protected void finish() {
+        if (minecraft.gui.screen() == this) close();
+    }
+
     /** Back to the parent screen. */
     protected void close() {
         minecraft.setScreenAndShow(parent);

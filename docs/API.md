@@ -4,20 +4,20 @@ Copy-paste examples per module. Everything is client-side, Fabric + Minecraft 26
 builds every screen below through this public API, so its source is the long version of these snippets.
 
 Stability: `@ApiStatus.Experimental` marks anything still allowed to change before 1.0 (overlays, feedback, a11y,
-`Table`, `Tree`, the pure helpers behind them). Everything else follows semver from 0.1.0.
+`Table`, `Tree`, the pure helpers behind them). Everything else follows semver from 0.1.1.
 
 ## Setup
 
 ```kotlin
 // build.gradle.kts of your mod: LeivurUI is not on a Maven repo yet, so use the release jar from GitHub
 dependencies {
-    modCompileOnly(files("libs/leivurui-0.1.0+26.3.jar"))
-    modLocalRuntime(files("libs/leivurui-0.1.0+26.3.jar"))   // dev client only; players install the mod
+    modCompileOnly(files("libs/leivurui-0.1.1+26.3.jar"))
+    modLocalRuntime(files("libs/leivurui-0.1.1+26.3.jar"))   // dev client only; players install the mod
 }
 ```
 ```json
 // fabric.mod.json
-"depends": { "leivurui": ">=0.1.0" }
+"depends": { "leivurui": ">=0.1.1" }
 ```
 
 ## Config screen + Mod Menu (`config/`)

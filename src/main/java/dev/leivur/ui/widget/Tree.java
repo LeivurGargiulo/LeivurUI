@@ -1,5 +1,6 @@
 package dev.leivur.ui.widget;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import org.jetbrains.annotations.ApiStatus;
 import dev.leivur.ui.layout.Rect;
 import dev.leivur.ui.logic.Paginator;
@@ -72,7 +73,7 @@ public final class Tree<T> extends RowsWidget<TreeModel.Row<T>> {
 
     @Override
     protected void clickRow(int index, TreeModel.Row<T> row, Rect r, MouseButtonEvent event) {
-        if (event.button() != 0) return;
+        if (event.button() != InputConstants.MOUSE_BUTTON_LEFT) return;
         int arrowRight = r.x() + PAD + row.depth() * INDENT + INDENT;
         if (row.hasChildren() && event.x() < arrowRight) {
             clickSound();

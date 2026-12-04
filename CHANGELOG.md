@@ -1,0 +1,13 @@
+# Changelog
+
+## 0.1.1
+Bug sweep.
+- Fixed: left click did nothing in `ListView`, `Table` and `Tree`, and a left click in `SearchBox` cleared the text. They compared the mouse button with `0`, but left click is `1` in MC 26.x.
+- Fixed: dialogs (`ConfirmDialog`, `ChoiceDialog`, `TextPrompt`), `Dropdown` and `ColorPicker` no longer pull the parent back over a screen that their callback opened.
+- Fixed: `Widgets.cycle` crashed on an empty value list.
+- Fixed: `Selection.keys()` lost insertion order.
+- Fixed: `Hsv.formatHex` depended on the default locale.
+- Demo: the key category now has a name.
+
+## 0.1.0
+First release.

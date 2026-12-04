@@ -56,7 +56,7 @@ public final class ConfirmDialog extends Modal {
                 : confirmLabel;
         addRenderableWidget(Button.builder(label, b -> {
             onConfirm.run();
-            close();
+            finish();
         }).bounds(cells.get(0).x(), by, cells.get(0).w(), theme().buttonHeight()).build());
         addRenderableWidget(Button.builder(Component.translatable("gui.cancel"), b -> close())
                 .bounds(cells.get(1).x(), by, cells.get(1).w(), theme().buttonHeight()).build());

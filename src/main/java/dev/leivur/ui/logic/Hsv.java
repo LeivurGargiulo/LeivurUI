@@ -62,6 +62,6 @@ public final class Hsv {
     }
 
     public static String formatHex(int rgb) {
-        return String.format("#%06X", rgb & 0xFFFFFF);
+        return String.format(java.util.Locale.ROOT, "#%06X", rgb & 0xFFFFFF);
     }
 }

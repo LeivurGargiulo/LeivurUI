@@ -28,7 +28,7 @@ public final class Selection<K> {
     }
 
     public Set<K> keys() {
-        return Set.copyOf(keys);
+        return java.util.Collections.unmodifiableSet(new LinkedHashSet<>(keys));
     }
 
     public void set(K key, boolean selected) {

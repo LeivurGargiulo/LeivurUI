@@ -1,5 +1,6 @@
 package dev.leivur.ui.widget;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import org.jetbrains.annotations.ApiStatus;
 import dev.leivur.ui.layout.Rect;
 import dev.leivur.ui.layout.Row;
@@ -121,7 +122,7 @@ public final class Table<T> extends RowsWidget<T> {
 
     @Override
     protected void clickRow(int index, T row, Rect r, MouseButtonEvent event) {
-        if (event.button() == 0 && onActivate != null) {
+        if (event.button() == InputConstants.MOUSE_BUTTON_LEFT && onActivate != null) {
             clickSound();
             onActivate.accept(row);
         }

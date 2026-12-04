@@ -78,7 +78,7 @@ public final class TextPrompt extends Modal {
         String t = box.getValue().trim();
         if (!accepts(t)) return;
         onDone.accept(t);
-        close();
+        finish();
     }
 
     @Override

@@ -107,7 +107,7 @@ public final class ColorPicker extends Screen {
         int half = (SQUARE + GAP + HUE_W - 4) / 2;
         addRenderableWidget(Button.builder(Component.translatable("gui.ok"), b -> {
             onPick.accept(rgb());
-            minecraft.setScreenAndShow(parent);
+            if (minecraft.gui.screen() == this) minecraft.setScreenAndShow(parent);
         }).bounds(squareX(), by, half, 20).build());
         addRenderableWidget(Button.builder(Component.translatable("gui.cancel"), b -> onClose())
                 .bounds(squareX() + half + 4, by, half, 20).build());

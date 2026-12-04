@@ -40,6 +40,7 @@ public final class Widgets {
     public static <T> Button cycle(int x, int y, int w, Component label, @Nullable Component tooltip, List<T> values,
                                    Supplier<T> get, Consumer<T> set, Function<T, Component> name) {
         Button button = Button.builder(cycleText(label, name.apply(get.get())), b -> {
+            if (values.isEmpty()) return;
             int i = Math.max(0, values.indexOf(get.get()));
             int step = net.minecraft.client.Minecraft.getInstance().hasShiftDown() ? -1 : 1;
             T next = values.get(Math.floorMod(i + step, values.size()));

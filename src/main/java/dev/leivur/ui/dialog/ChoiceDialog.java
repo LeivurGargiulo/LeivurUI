@@ -51,7 +51,7 @@ public final class ChoiceDialog<T> extends Modal {
             Rect r = col.next(bh);
             addRenderableWidget(Button.builder(c.label(), b -> {
                 onPick.accept(c.value());
-                close();
+                finish();
             }).bounds(r.x(), r.y(), r.w(), bh).build());
         }
         Rect r = col.next(bh);

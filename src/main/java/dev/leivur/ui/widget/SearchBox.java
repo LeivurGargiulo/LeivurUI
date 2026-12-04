@@ -1,5 +1,6 @@
 package dev.leivur.ui.widget;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.input.MouseButtonEvent;
@@ -10,7 +11,7 @@ import java.util.function.Consumer;
 
 /** Search field with a hint; right-click clears it. */
 public final class SearchBox extends EditBox {
-    private static final int RIGHT_BUTTON = 1;
+    private static final int RIGHT_BUTTON = InputConstants.MOUSE_BUTTON_RIGHT;
 
     public SearchBox(Font font, int x, int y, int w, int h, Component hint, String initial, Consumer<String> onChange) {
         super(font, x, y, w, h, hint);
@@ -22,7 +23,7 @@ public final class SearchBox extends EditBox {
 
     @Override
     protected boolean isValidClickButton(MouseButtonInfo info) {
-        return info.button() == 0 || info.button() == RIGHT_BUTTON;
+        return info.button() == InputConstants.MOUSE_BUTTON_LEFT || info.button() == RIGHT_BUTTON;
     }
 
     @Override
