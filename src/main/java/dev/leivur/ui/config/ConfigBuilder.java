@@ -154,6 +154,17 @@ public final class ConfigBuilder {
         return integer(Component.literal(label), get, set, def, min, max);
     }
 
+    /** Decimal number typed in a box, applied as you type while it is inside [min, max]. */
+    public ConfigBuilder decimal(Component label, DoubleSupplier get, DoubleConsumer set, double def, double min,
+                                 double max) {
+        return add(new Entries.DecimalField(label, get, set, def, min, max));
+    }
+
+    public ConfigBuilder decimal(String label, DoubleSupplier get, DoubleConsumer set, double def, double min,
+                                 double max) {
+        return decimal(Component.literal(label), get, set, def, min, max);
+    }
+
     public ConfigBuilder action(Component label, Runnable run) {
         return add(new Entries.Action(label, run));
     }

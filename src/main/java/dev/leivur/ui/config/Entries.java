@@ -309,6 +309,56 @@ final class Entries {
         }
     }
 
+    /** A decimal number typed in a box; it applies as you type once the text is a value inside [min, max]. */
+    public static final class DecimalField extends Base {
+        private final DoubleSupplier get;
+        private final DoubleConsumer set;
+        private final double def;
+        private final double min;
+        private final double max;
+
+        public DecimalField(Component label, DoubleSupplier get, DoubleConsumer set, double def, double min, double max) {
+            super(label);
+            this.get = get;
+            this.set = set;
+            this.def = def;
+            this.min = min;
+            this.max = max;
+        }
+
+        @Override
+        public boolean isDefault() {
+            return Double.compare(get.getAsDouble(), def) == 0;
+        }
+
+        @Override
+        public void reset() {
+            set.accept(def);
+        }
+
+        static String show(double v) {
+            return v == Math.rint(v) && Math.abs(v) < 1e9 ? Long.toString((long) v) : Double.toString(v);
+        }
+
+        @Override
+        public AbstractWidget createWidget(Screen owner, Font font, int width) {
+            EditBox box = new EditBox(font, 0, 0, width, 20, label);
+            box.setHint(Component.empty().append(label).append(": " + show(min) + " to " + show(max)));
+            box.setMaxLength(16);
+            box.setValue(show(get.getAsDouble()));
+            box.setResponder(text -> {
+                try {
+                    double v = Double.parseDouble(text.trim());
+                    if (Double.isFinite(v) && v >= min && v <= max) set.accept(v);
+                } catch (NumberFormatException ignored) {
+                    // half typed ("", "-", "1."): wait for the rest
+                }
+            });
+            if (tooltip != null) box.setTooltip(net.minecraft.client.gui.components.Tooltip.create(tooltip));
+            return box;
+        }
+    }
+
     /** A plain button that runs something (open a folder, reload, ...). Has no value to reset. */
     public static final class Action extends Base {
         private final Runnable run;

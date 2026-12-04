@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.1.7
+- Added `ConfigBuilder.decimal(...)`: a decimal number box with a range.
+
 ## 0.1.6
 - Text: list and item picker search boxes said "Search options..."; now "Search...".
 - `ListScreen.Builder.emptyText(...)`.
