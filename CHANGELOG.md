@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.1.9
+- `environment` is `*` so mods that run on servers too (ChestToShulker, StashRange) can `depends` on it. The entrypoint and the mixins stay client-only; nothing of the library runs on a dedicated server.
+
 ## 0.1.8
 - `LeivurScreen.drawsTitle()`: screens with their own header can turn the title off.
 

@@ -14,7 +14,7 @@
   },
   "license": "MIT",
   "icon": "assets/leivurui/icon.png",
-  "environment": "client",
+  "environment": "*",
   "entrypoints": {
     "client": [
       "dev.leivur.ui.LeivurUIClient"
