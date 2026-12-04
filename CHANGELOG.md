@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.1.4
+- `ListScreen.shownItems()`.
+
 ## 0.1.3
 - `ListScreen`: footer buttons wrap onto several rows (`extrasPerRow`), `sortState` (initial sort + callback), and filters whose choices are re-read on every build (`filter(label, supplier)`).
 

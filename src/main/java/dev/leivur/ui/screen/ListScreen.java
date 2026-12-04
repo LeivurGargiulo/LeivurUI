@@ -127,6 +127,11 @@ public final class ListScreen<T> extends LeivurScreen {
         if (view != null) view.refreshRows();
     }
 
+    /** Items that pass the search, sort and filters right now (for "export shown", "show all" and similar buttons). */
+    public List<T> shownItems() {
+        return model.filteredItems();
+    }
+
     /** Re-reads the source and redraws; call it after changing the underlying data from outside. */
     public void refresh() {
         applyModel();
