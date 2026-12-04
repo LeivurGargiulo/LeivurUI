@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.1.8
+- `LeivurScreen.drawsTitle()`: screens with their own header can turn the title off.
+
 ## 0.1.7
 - Added `ConfigBuilder.decimal(...)`: a decimal number box with a range.
 

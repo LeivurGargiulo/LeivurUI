@@ -61,7 +61,7 @@ public abstract class LeivurScreen extends Screen {
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
         super.extractRenderState(graphics, mouseX, mouseY, partialTick);
-        graphics.centeredText(this.font, this.title, this.width / 2, TITLE_Y, palette().title());
+        if (drawsTitle()) graphics.centeredText(this.font, this.title, this.width / 2, TITLE_Y, palette().title());
     }
 
     @Override
@@ -71,6 +71,11 @@ public abstract class LeivurScreen extends Screen {
             return getFocused().keyPressed(event);
         }
         return super.keyPressed(event);
+    }
+
+    /** Whether the base class draws the title at the top. Override with false for screens that lay out their own header. */
+    protected boolean drawsTitle() {
+        return true;
     }
 
     /** Called before leaving to the parent. Override to save state. */
