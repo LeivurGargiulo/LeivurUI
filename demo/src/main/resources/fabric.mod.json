@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "leivurui-demo",
+  "version": "${version}",
+  "name": "LeivurUI Demo",
+  "description": "Component gallery for LeivurUI. Press G in game to open it. Development only.",
+  "authors": [
+    "LeivurGargiulo"
+  ],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.leivur.ui.demo.DemoClient"
+    ]
+  },
+  "depends": {
+    "leivurui": "*",
+    "fabricloader": ">=0.19.3",
+    "minecraft": "~26.3-",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

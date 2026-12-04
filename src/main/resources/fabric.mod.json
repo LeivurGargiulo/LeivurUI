@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "leivurui",
+  "version": "${version}",
+  "name": "LeivurUI",
+  "description": "Shared GUI/UX library for Leivur's Minecraft mods: theme, layout, widgets, config screens, lists, dialogs and container overlays. Client-side only.\n\nReport issues to: https://github.com/LeivurGargiulo/LeivurUI/issues",
+  "authors": [
+    "LeivurGargiulo"
+  ],
+  "contact": {
+    "homepage": "https://github.com/LeivurGargiulo/LeivurUI",
+    "sources": "https://github.com/LeivurGargiulo/LeivurUI",
+    "issues": "https://github.com/LeivurGargiulo/LeivurUI/issues"
+  },
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.leivur.ui.LeivurUIClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.3",
+    "minecraft": "~26.3-",
+    "java": ">=25",
+    "fabric-api": "*"
+  },
+  "suggests": {
+    "modmenu": "*"
+  }
+}

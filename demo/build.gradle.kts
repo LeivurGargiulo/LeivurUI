@@ -1,0 +1,28 @@
+plugins {
+    id("net.fabricmc.fabric-loom") version "1.14-SNAPSHOT"
+}
+
+group = "dev.leivur"
+version = "${property("mod.version")}+${property("deps.minecraft")}"
+base.archivesName = "leivurui-demo"
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    minecraft("com.mojang:minecraft:${property("deps.minecraft")}")
+    implementation("net.fabricmc:fabric-loader:${property("deps.fabric_loader")}")
+    implementation("net.fabricmc.fabric-api:fabric-api:${property("deps.fabric_api")}")
+    implementation(project(":"))
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_25
+    targetCompatibility = JavaVersion.VERSION_25
+}
+
+tasks.processResources {
+    inputs.property("version", project.version)
+    filesMatching("fabric.mod.json") { expand("version" to project.version) }
+}
