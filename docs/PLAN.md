@@ -41,12 +41,12 @@ LeivurUI/
 ## Phases
 Each phase ends with a build, tests green and a demo screen Lei can look at.
 
-### Phase 0 — Scaffold (small)
+### Phase 0 — Scaffold (DONE)
 - Repo + Gradle (clone the structure of OpenWaypoints/StashRange), `fabric.mod.json` id `leivurui`, MIT license, README.
 - `demo` module: a mod with a keybind that opens the "component gallery".
 - CI-free; `./gradlew build test` is the gate.
 
-### Phase 1 — Core: theme, layout, base screen
+### Phase 1 — Core: theme, layout, base screen (DONE)
 - `Theme`/`Palette`: colors and spacing extracted from OpenWaypoints. Theme is swappable (dark default, light, custom via a registry).
 - `LeivurScreen`: base class with title, back-stack (`parent`), standard margins, ESC handling, scale-aware layout.
 - `UiLayout`, `Anchor`, `Column/Row/Grid`: pure layout math. Unit tested.

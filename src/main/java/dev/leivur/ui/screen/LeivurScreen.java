@@ -1,0 +1,74 @@
+package dev.leivur.ui.screen;
+
+import dev.leivur.ui.layout.Rect;
+import dev.leivur.ui.layout.UiLayout;
+import dev.leivur.ui.theme.Palette;
+import dev.leivur.ui.theme.Theme;
+import dev.leivur.ui.theme.ThemeRegistry;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.network.chat.Component;
+import org.jspecify.annotations.Nullable;
+
+/**
+ * Base class for every LeivurUI screen: themed title, standard margins, a back-stack through {@code parent}, and ESC
+ * returning to the previous screen. Subclasses build widgets in {@link #init()} using {@link #layout()}.
+ */
+public abstract class LeivurScreen extends Screen {
+    protected static final int TITLE_Y = 12;
+
+    protected final @Nullable Screen parent;
+
+    protected LeivurScreen(Component title, @Nullable Screen parent) {
+        super(title);
+        this.parent = parent;
+    }
+
+    protected Theme theme() {
+        return ThemeRegistry.current();
+    }
+
+    protected Palette palette() {
+        return theme().palette();
+    }
+
+    /** Layout for the current window size and theme. Cheap: call it from {@code init()} each time. */
+    protected UiLayout layout() {
+        return new UiLayout(this.width, this.height, theme());
+    }
+
+    /** Full content column from just under the title down to the footer button. */
+    protected Rect contentArea() {
+        UiLayout l = layout();
+        return l.content(TITLE_Y + this.font.lineHeight + 10, theme().buttonHeight() + 8);
+    }
+
+    /** Opens another screen on top of this one (this screen becomes its {@code parent}). */
+    protected void open(Screen next) {
+        this.minecraft.setScreenAndShow(next);
+    }
+
+    /** Adds a centered "Done" button pinned to the bottom that closes the screen. */
+    protected Button addDoneButton() {
+        UiLayout l = layout();
+        return this.addRenderableWidget(Button.builder(Component.translatable("gui.done"), b -> onClose())
+                .bounds(l.left(), l.footerY(), l.width(), theme().buttonHeight()).build());
+    }
+
+    @Override
+    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+        graphics.centeredText(this.font, this.title, this.width / 2, TITLE_Y, palette().title());
+    }
+
+    /** Called before leaving to the parent. Override to save state. */
+    protected void onLeave() {
+    }
+
+    @Override
+    public void onClose() {
+        onLeave();
+        this.minecraft.setScreenAndShow(this.parent);
+    }
+}
