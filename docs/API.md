@@ -11,13 +11,13 @@ Stability: `@ApiStatus.Experimental` marks anything still allowed to change befo
 ```kotlin
 // build.gradle.kts of your mod: LeivurUI is not on a Maven repo yet, so use the release jar from GitHub
 dependencies {
-    modCompileOnly(files("libs/leivurui-0.1.5+26.3.jar"))
-    modLocalRuntime(files("libs/leivurui-0.1.5+26.3.jar"))   // dev client only; players install the mod
+    modCompileOnly(files("libs/leivurui-0.1.6+26.3.jar"))
+    modLocalRuntime(files("libs/leivurui-0.1.6+26.3.jar"))   // dev client only; players install the mod
 }
 ```
 ```json
 // fabric.mod.json
-"depends": { "leivurui": ">=0.1.5" }
+"depends": { "leivurui": ">=0.1.6" }
 ```
 
 ## Config screen + Mod Menu (`config/`)

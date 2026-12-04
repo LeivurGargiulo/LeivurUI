@@ -70,6 +70,7 @@ public final class ListScreen<T> extends LeivurScreen {
     private final int[] filterIndex;
     private int sortIndex;
     private final java.util.function.@Nullable IntConsumer onSort;
+    private final @Nullable Component emptyText;
     private final int extrasPerRow;
     private String query = "";
 
@@ -87,6 +88,7 @@ public final class ListScreen<T> extends LeivurScreen {
         this.bulk = List.copyOf(b.bulk);
         this.extras = List.copyOf(b.extras);
         this.onSort = b.onSort;
+        this.emptyText = b.emptyText;
         this.extrasPerRow = Math.max(1, b.extrasPerRow);
         this.sortIndex = Math.max(0, Math.min(Math.max(0, b.sorts.size() - 1), b.initialSort));
         this.paged = b.paged;
@@ -160,7 +162,7 @@ public final class ListScreen<T> extends LeivurScreen {
         List<Rect> cells = Row.weighted(new Rect(l.left(), controlsY, l.width(), bh), gap, weights);
         int ci = 0;
         Rect sr = cells.get(ci++);
-        addRenderableWidget(new SearchBox(font, sr.x(), sr.y(), sr.w(), bh, Component.translatable("leivurui.config.search"),
+        addRenderableWidget(new SearchBox(font, sr.x(), sr.y(), sr.w(), bh, Component.translatable("leivurui.list.search"),
                 query, v -> {
                     query = v;
                     pager.setPage(0);
@@ -276,7 +278,7 @@ public final class ListScreen<T> extends LeivurScreen {
             g.text(font, (pager.page() + 1) + "/" + pager.pages(), l.left() + 48, fy + 6, palette().textMuted());
         }
         if (model.filteredItems().isEmpty() && view != null) {
-            g.centeredText(font, Component.translatable("leivurui.list.empty"), width / 2, view.getY() + 14,
+            g.centeredText(font, emptyText != null ? emptyText : Component.translatable("leivurui.list.empty"), width / 2, view.getY() + 14,
                     palette().textDim());
         }
     }
@@ -296,6 +298,7 @@ public final class ListScreen<T> extends LeivurScreen {
         private boolean paged;
         private int rowH = 22;
         private int initialSort;
+        private @Nullable Component emptyText;
         private java.util.function.@Nullable IntConsumer onSort;
         private int extrasPerRow = Integer.MAX_VALUE;
         private @Nullable Function<T, String> groupOf;
@@ -370,6 +373,12 @@ public final class ListScreen<T> extends LeivurScreen {
         public Builder<T> sortState(int initial, java.util.function.IntConsumer onChange) {
             this.initialSort = initial;
             this.onSort = onChange;
+            return this;
+        }
+
+        /** Text shown when nothing passes the filters. */
+        public Builder<T> emptyText(Component text) {
+            this.emptyText = text;
             return this;
         }
 

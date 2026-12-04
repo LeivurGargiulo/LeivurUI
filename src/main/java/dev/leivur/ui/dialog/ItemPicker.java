@@ -66,7 +66,7 @@ public final class ItemPicker extends LeivurScreen {
         int bh = theme().buttonHeight();
         int searchY = TITLE_Y + font.lineHeight + 6;
         SearchBox search = addRenderableWidget(new SearchBox(font, l.left(), searchY, l.width(), bh,
-                Component.translatable("leivurui.config.search"), query, v -> {
+                Component.translatable("leivurui.list.search"), query, v -> {
                     query = v;
                     pager.setPage(0);
                     refilter();
