@@ -7,7 +7,9 @@ import dev.leivur.ui.theme.Theme;
 import dev.leivur.ui.theme.ThemeRegistry;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
+import dev.leivur.ui.widget.KeyCapturing;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.input.KeyEvent;
 import net.minecraft.network.chat.Component;
 import org.jspecify.annotations.Nullable;
 
@@ -60,6 +62,15 @@ public abstract class LeivurScreen extends Screen {
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
         super.extractRenderState(graphics, mouseX, mouseY, partialTick);
         graphics.centeredText(this.font, this.title, this.width / 2, TITLE_Y, palette().title());
+    }
+
+    @Override
+    public boolean keyPressed(KeyEvent event) {
+        // Widgets that are capturing keys (keybind buttons) get them before ESC can close the screen.
+        if (getFocused() instanceof KeyCapturing c && c.capturesKeys()) {
+            return getFocused().keyPressed(event);
+        }
+        return super.keyPressed(event);
     }
 
     /** Called before leaving to the parent. Override to save state. */

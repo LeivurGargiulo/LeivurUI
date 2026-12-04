@@ -1,23 +1,48 @@
 package dev.leivur.ui.demo;
 
+import com.mojang.blaze3d.platform.InputConstants;
+import dev.leivur.ui.layout.Column;
 import dev.leivur.ui.layout.Grid;
 import dev.leivur.ui.layout.Rect;
 import dev.leivur.ui.layout.UiLayout;
+import dev.leivur.ui.logic.Search;
+import dev.leivur.ui.logic.SliderMapping;
 import dev.leivur.ui.screen.LeivurScreen;
 import dev.leivur.ui.theme.Palette;
 import dev.leivur.ui.theme.ThemeRegistry;
+import dev.leivur.ui.widget.ColorPicker;
+import dev.leivur.ui.widget.Dropdown;
+import dev.leivur.ui.widget.KeybindButton;
+import dev.leivur.ui.widget.SearchBox;
+import dev.leivur.ui.widget.Slider;
+import dev.leivur.ui.widget.TabBar;
+import dev.leivur.ui.widget.Widgets;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import org.jspecify.annotations.Nullable;
-import net.minecraft.client.gui.screens.Screen;
 
 import java.util.List;
 
-/** Component gallery. Phase 1: theme switcher and the palette swatches. Later phases add one page per module. */
+/** Component gallery: one tab per group of components. Each phase adds its own tabs. */
 public class GalleryScreen extends LeivurScreen {
     private record Swatch(String name, int color) {
     }
+
+    private static final List<String> FRUIT = List.of("Apple", "Apricot", "Banana", "Blueberry", "Cherry", "Grape",
+            "Lemon", "Mango", "Orange", "Peach", "Pear", "Plum", "Strawberry", "Watermelon");
+    private static final List<String> TAB_NAMES = List.of("Basics", "Pickers", "Theme");
+
+    // Demo state survives reopening so you can check that values persist.
+    private static int tab = 0;
+    private static boolean flag = true;
+    private static String mode = "Normal";
+    private static double size = 1.0;
+    private static double distance = 100;
+    private static int color = 0x55AAFF;
+    private static String fruit = "Mango";
+    private static String search = "";
+    private static InputConstants.Key key = InputConstants.Type.KEYBOARD.getOrCreate(InputConstants.KEY_J);
 
     public GalleryScreen(@Nullable Screen parent) {
         super(Component.translatable("leivurui-demo.gallery.title"), parent);
@@ -27,15 +52,61 @@ public class GalleryScreen extends LeivurScreen {
     protected void init() {
         UiLayout l = layout();
         Rect area = contentArea();
-        this.addRenderableWidget(Button.builder(themeLabel(), b -> {
-            ThemeRegistry.cycle();
-            b.setMessage(themeLabel());
-        }).bounds(l.left(), area.y(), l.width(), theme().buttonHeight()).build());
+        int bh = theme().buttonHeight();
+        addRenderableWidget(new TabBar(l.left(), area.y(), l.width(), bh,
+                TAB_NAMES.stream().map(n -> (Component) Component.literal(n)).toList(), tab, i -> {
+                    tab = i;
+                    rebuildWidgets();
+                }));
+        Column col = new Column(new Rect(l.left(), area.y() + bh + 8, l.width(), area.h()), 4);
+        switch (tab) {
+            case 0 -> basics(col, l.width(), bh);
+            case 1 -> pickers(col, l.width(), bh);
+            default -> theme(col, l.width(), bh);
+        }
         addDoneButton();
     }
 
-    private static Component themeLabel() {
-        return Component.literal("Theme: " + ThemeRegistry.current().id());
+    private void basics(Column col, int w, int bh) {
+        Rect r = col.next(bh);
+        addRenderableWidget(Widgets.toggle(r.x(), r.y(), w, Component.literal("Toggle"),
+                Component.literal("Flips on click"), () -> flag, v -> flag = v));
+        r = col.next(bh);
+        addRenderableWidget(Widgets.cycle(r.x(), r.y(), w, Component.literal("Mode (shift = back)"), null,
+                List.of("Normal", "Bold", "Extra bold"), () -> mode, v -> mode = v, Component::literal));
+        r = col.next(bh);
+        addRenderableWidget(new Slider(r.x(), r.y(), w, Component.literal("Size"),
+                SliderMapping.centered(0.1, 1.0, 4.0, 0.05), size, v -> Component.literal(String.format("%.2fx", v)),
+                v -> size = v));
+        r = col.next(bh);
+        addRenderableWidget(new Slider(r.x(), r.y(), w, Component.literal("Hide closer than"),
+                SliderMapping.inverted(0, 500, 5), distance,
+                v -> v == 0 ? Component.literal("Off") : Component.literal((int) v + " blocks"), v -> distance = v));
+        r = col.next(bh);
+        addRenderableWidget(new KeybindButton(r.x(), r.y(), w, Component.literal("Gallery key"), () -> key,
+                k -> key = k, k -> k.equals(InputConstants.Type.KEYBOARD.getOrCreate(InputConstants.KEY_G))));
+    }
+
+    private void pickers(Column col, int w, int bh) {
+        Rect r = col.next(bh);
+        addRenderableWidget(ColorPicker.button(this, r.x(), r.y(), w, bh, Component.literal("Color"), () -> color,
+                v -> color = v));
+        r = col.next(bh);
+        addRenderableWidget(Dropdown.button(this, r.x(), r.y(), w, bh, Component.literal("Fruit: "),
+                FRUIT.stream().map(f -> new Dropdown.Option<>((Component) Component.literal(f), f)).toList(), fruit,
+                v -> fruit = v));
+        r = col.next(bh);
+        addRenderableWidget(new SearchBox(this.font, r.x(), r.y(), w, bh, Component.literal("Search fruit (right-click clears)"),
+                search, v -> search = v));
+    }
+
+    private void theme(Column col, int w, int bh) {
+        Rect r = col.next(bh);
+        addRenderableWidget(Widgets.plain(r.x(), r.y(), w, Component.literal("Theme: " + ThemeRegistry.current().id()), null,
+                b -> {
+                    ThemeRegistry.cycle();
+                    rebuildWidgets();
+                }));
     }
 
     private List<Swatch> swatches() {
@@ -51,19 +122,30 @@ public class GalleryScreen extends LeivurScreen {
     @Override
     public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) {
         super.extractRenderState(g, mouseX, mouseY, delta);
+        UiLayout l = layout();
         Rect area = contentArea();
-        Rect grid = new Rect(area.x(), area.y() + theme().buttonHeight() + theme().gap() * 2, area.w(),
-                Math.max(0, area.h() - theme().buttonHeight() - theme().gap() * 2));
-        List<Swatch> sw = swatches();
-        int gap = 12; // room for the label under each swatch
-        int cellW = (grid.w() - gap * 3) / 4;
-        List<Rect> cells = Grid.fixed(grid, sw.size(), cellW, 26, gap);
-        for (int i = 0; i < sw.size(); i++) {
-            Rect c = cells.get(i);
-            if (c.bottom() > grid.bottom()) break;
-            g.fill(c.x(), c.y(), c.right(), c.bottom(), palette().popupBorder());
-            g.fill(c.x() + 1, c.y() + 1, c.right() - 1, c.bottom() - 1, sw.get(i).color());
-            g.text(this.font, sw.get(i).name(), c.x() + 3, c.bottom() + 2, palette().textMuted());
+        int bh = theme().buttonHeight();
+        int top = area.y() + bh + 8 + (bh + 4) * (tab == 2 ? 1 : tab == 1 ? 3 : 5) + 4;
+        Rect below = new Rect(l.left(), top, l.width(), Math.max(0, area.bottom() - top));
+        if (tab == 1) {
+            List<String> shown = FRUIT.stream().filter(f -> Search.matches(search, f)).toList();
+            String text = shown.isEmpty() ? "No match" : String.join(", ", shown);
+            g.textWithWordWrap(font, Component.literal(text), below.x(), below.y(), below.w(), palette().textMuted());
+            g.text(font, "Picked: " + fruit + "   Color: #" + String.format("%06X", color), below.x(),
+                    below.y() + 30, palette().text());
+        }
+        if (tab == 2) {
+            int gap = 12;
+            int cellW = (below.w() - gap * 3) / 4;
+            List<Swatch> sw = swatches();
+            List<Rect> cells = Grid.fixed(below, sw.size(), cellW, 26, gap);
+            for (int i = 0; i < sw.size(); i++) {
+                Rect c = cells.get(i);
+                if (c.bottom() > below.bottom()) break;
+                g.fill(c.x(), c.y(), c.right(), c.bottom(), palette().popupBorder());
+                g.fill(c.x() + 1, c.y() + 1, c.right() - 1, c.bottom() - 1, sw.get(i).color());
+                g.text(font, sw.get(i).name(), c.x() + 3, c.bottom() + 2, palette().textMuted());
+            }
         }
     }
 }

@@ -52,7 +52,7 @@ Each phase ends with a build, tests green and a demo screen Lei can look at.
 - `UiLayout`, `Anchor`, `Column/Row/Grid`: pure layout math. Unit tested.
 - Demo: empty themed screen, with a theme switch.
 
-### Phase 2 — Widgets
+### Phase 2 — Widgets (DONE; Dropdown stays an overlay Screen like OpenWaypoints, not an inline popup)
 - `Toggle`, `Slider` (from ConfigSlider), `Dropdown` (from ChestToShulker and OpenWaypoints `DropdownScreen`, as an inline popup), `SearchBox`, `KeybindButton`, `ColorPicker` (HSV + hex), `IconButton`, `TabBar`.
 - All widgets: focus, hover, disabled and narration states. Tooltips hook in here.
 - Demo: widget gallery page.
