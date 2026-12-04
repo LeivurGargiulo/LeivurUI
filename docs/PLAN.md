@@ -78,7 +78,7 @@ Each phase ends with a build, tests green and a demo screen Lei can look at.
 - Pure geometry in `logic/`, unit tested like `UiLogicTest`.
 - Demo: overlay on the vanilla inventory and a chest.
 
-### Phase 6 — Feedback and accessibility
+### Phase 6 — Feedback and accessibility (DONE; toasts use SystemToast with symbol+color, tooltips wrap vanilla Tooltip; gamepad nav is vanilla focus, FocusRing is the pure model)
 - `Toasts`: info/success/warn/error, queue, icon (from ResultToast).
 - `Tooltips`: rich, multi-line, icon + colored lines, wrapped, kept on screen.
 - `a11y`: narration for all widgets, full keyboard nav (tab order, arrows in lists), gamepad nav, GUI-scale helper.

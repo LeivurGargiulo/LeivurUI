@@ -13,7 +13,11 @@ import dev.leivur.ui.logic.Search;
 import dev.leivur.ui.logic.SliderMapping;
 import dev.leivur.ui.screen.LeivurScreen;
 import dev.leivur.ui.theme.Palette;
+import dev.leivur.ui.feedback.Toasts;
+import dev.leivur.ui.feedback.Tooltips;
+import dev.leivur.ui.logic.ScaleHelper;
 import dev.leivur.ui.theme.ThemeRegistry;
+import net.minecraft.client.gui.components.Button;
 import dev.leivur.ui.widget.ColorPicker;
 import dev.leivur.ui.widget.Dropdown;
 import dev.leivur.ui.widget.KeybindButton;
@@ -35,7 +39,7 @@ public class GalleryScreen extends LeivurScreen {
 
     private static final List<String> FRUIT = List.of("Apple", "Apricot", "Banana", "Blueberry", "Cherry", "Grape",
             "Lemon", "Mango", "Orange", "Peach", "Pear", "Plum", "Strawberry", "Watermelon");
-    private static final List<String> TAB_NAMES = List.of("Basics", "Pickers", "Config", "Lists", "Theme");
+    private static final List<String> TAB_NAMES = List.of("Basics", "Pickers", "Config", "Lists", "Feedback", "Theme");
 
     // Demo state survives reopening so you can check that values persist.
     private static int tab = 0;
@@ -68,6 +72,7 @@ public class GalleryScreen extends LeivurScreen {
             case 1 -> pickers(col, l.width(), bh);
             case 2 -> config(col, l.width(), bh);
             case 3 -> lists(col, l.width(), bh);
+            case 4 -> feedback(col, l.width(), bh);
             default -> theme(col, l.width(), bh);
         }
         addDoneButton();
@@ -128,6 +133,32 @@ public class GalleryScreen extends LeivurScreen {
             Rect r = col.next(bh);
             addRenderableWidget(Widgets.plain(r.x(), r.y(), w, Component.literal((String) b[0]), null, x -> ((Runnable) b[1]).run()));
         }
+    }
+
+    private void feedback(Column col, int w, int bh) {
+        Object[][] toasts = {
+                {"Info toast", Toasts.Kind.INFO}, {"Success toast", Toasts.Kind.SUCCESS},
+                {"Warning toast", Toasts.Kind.WARN}, {"Error toast", Toasts.Kind.ERROR},
+        };
+        for (Object[] t : toasts) {
+            Rect r = col.next(bh);
+            Toasts.Kind kind = (Toasts.Kind) t[1];
+            addRenderableWidget(Widgets.plain(r.x(), r.y(), w, Component.literal((String) t[0]), null,
+                    b -> Toasts.show(kind, Component.literal(kind.name().toLowerCase()), Component.literal("Click again after 2 s to repeat"))));
+        }
+        Rect r = col.next(bh);
+        Button rich = Widgets.plain(r.x(), r.y(), w, Component.literal("Hover me: rich tooltip"), null, b -> { });
+        rich.setTooltip(Tooltips.builder().title("Quick stack").line("Moves matching items into nearby chests.")
+                .good("3 chests in range").warn("Shulker boxes are skipped").bad("Offhand is locked").hint("Shift: include hotbar").build());
+        addRenderableWidget(rich);
+        var win = net.minecraft.client.Minecraft.getInstance().getWindow();
+        int max = ScaleHelper.maxScaleFor(win.getWidth(), win.getHeight(), 427, 240);
+        Rect info = col.next(bh);
+        addRenderableWidget(new net.minecraft.client.gui.components.StringWidget(info.x(), info.y(), w, bh,
+                Component.literal("GUI scale " + win.getGuiScale() + ", largest that fits 427x240: " + max), font));
+        Rect hint = col.next(bh);
+        addRenderableWidget(new net.minecraft.client.gui.components.StringWidget(hint.x(), hint.y(), w, bh,
+                Component.literal("Tab / Shift+Tab move focus; arrows work in lists and tabs."), font));
     }
 
     private void theme(Column col, int w, int bh) {
