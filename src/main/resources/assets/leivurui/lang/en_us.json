@@ -5,8 +5,9 @@
   "leivurui.config.reset_all": "Reset all",
   "leivurui.config.no_match": "No options match",
   "leivurui.item_picker.title": "Pick an item or block",
+  "leivurui.list.search": "Search...",
   "leivurui.list.sort": "Sort: ",
   "leivurui.list.select": "Select",
-  "leivurui.list.done_selecting": "Cancel select",
+  "leivurui.list.done_selecting": "Stop selecting",
   "leivurui.list.empty": "Nothing to show"
 }

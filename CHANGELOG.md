@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.5
+- Text: list and item picker search boxes said "Search options..."; now "Search...". "Cancel select" is "Stop selecting".
+- `ListScreen.Builder.emptyText(...)`.
+
 ## 0.1.4
 - `ListScreen.shownItems()`.
 
