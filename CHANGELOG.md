@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.1.2
+- Added `ConfigBuilder.integer(...)`: a number box with a range (needed by the mod migrations).
+
 ## 0.1.1
 Bug sweep.
 - Fixed: left click did nothing in `ListView`, `Table` and `Tree`, and a left click in `SearchBox` cleared the text. They compared the mouse button with `0`, but left click is `1` in MC 26.x.

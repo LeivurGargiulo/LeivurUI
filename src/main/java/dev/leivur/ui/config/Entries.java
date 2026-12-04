@@ -263,6 +263,52 @@ final class Entries {
         }
     }
 
+    /** A whole number typed in a box; it applies as you type once the text is a value inside [min, max]. */
+    public static final class IntField extends Base {
+        private final IntSupplier get;
+        private final IntConsumer set;
+        private final int def;
+        private final int min;
+        private final int max;
+
+        public IntField(Component label, IntSupplier get, IntConsumer set, int def, int min, int max) {
+            super(label);
+            this.get = get;
+            this.set = set;
+            this.def = def;
+            this.min = min;
+            this.max = max;
+        }
+
+        @Override
+        public boolean isDefault() {
+            return get.getAsInt() == def;
+        }
+
+        @Override
+        public void reset() {
+            set.accept(def);
+        }
+
+        @Override
+        public AbstractWidget createWidget(Screen owner, Font font, int width) {
+            EditBox box = new EditBox(font, 0, 0, width, 20, label);
+            box.setHint(Component.empty().append(label).append(": " + min + " to " + max));
+            box.setMaxLength(Math.max(Integer.toString(min).length(), Integer.toString(max).length()));
+            box.setValue(Integer.toString(get.getAsInt()));
+            box.setResponder(text -> {
+                try {
+                    int v = Integer.parseInt(text);
+                    if (v >= min && v <= max) set.accept(v);
+                } catch (NumberFormatException ignored) {
+                    // half typed ("", "-"): wait for the rest
+                }
+            });
+            if (tooltip != null) box.setTooltip(net.minecraft.client.gui.components.Tooltip.create(tooltip));
+            return box;
+        }
+    }
+
     /** A plain button that runs something (open a folder, reload, ...). Has no value to reset. */
     public static final class Action extends Base {
         private final Runnable run;

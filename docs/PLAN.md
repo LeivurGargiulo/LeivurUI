@@ -87,7 +87,7 @@ Each phase ends with a build, tests green and a demo screen Lei can look at.
 ### Phase 7 — Polish and docs (DONE; package-private = ConfigRows, Entries; Experimental on overlay, feedback, a11y, Table, Tree and their pure helpers)
 - `API.md` with copy-paste examples per module, `THEME.md` for creating themes.
 - Public API pass: package-private by default, `@ApiStatus.Experimental` on anything still moving.
-- Version `0.1.1`, GitHub repo with description, tag.
+- Version `0.1.0`, GitHub repo with description, tag.
 
 ## Testing
 - JUnit: everything in `logic/` and `layout/` (paging edges, filters, selection, tree, anchoring at several scales and screen sizes, color math).
