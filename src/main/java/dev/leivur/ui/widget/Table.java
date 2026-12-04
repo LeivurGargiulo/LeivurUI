@@ -1,5 +1,6 @@
 package dev.leivur.ui.widget;
 
+import org.jetbrains.annotations.ApiStatus;
 import dev.leivur.ui.layout.Rect;
 import dev.leivur.ui.layout.Row;
 import dev.leivur.ui.logic.Paginator;
@@ -21,6 +22,7 @@ import java.util.function.Consumer;
 import java.util.function.Function;
 
 /** Table with a header row: click a sortable column header to sort, click again to flip the direction. */
+@ApiStatus.Experimental
 public final class Table<T> extends RowsWidget<T> {
     /** A column: {@code weight} is its share of the width; a null {@code sort} makes it unsortable. */
     public record Column<T>(String id, Component title, int weight, Function<T, Component> cell,

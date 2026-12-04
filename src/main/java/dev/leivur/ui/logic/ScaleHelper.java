@@ -1,6 +1,8 @@
 package dev.leivur.ui.logic;
 
+import org.jetbrains.annotations.ApiStatus;
 /** GUI scale math: which scales leave enough room for a layout. Pure. */
+@ApiStatus.Experimental
 public final class ScaleHelper {
     private ScaleHelper() {
     }

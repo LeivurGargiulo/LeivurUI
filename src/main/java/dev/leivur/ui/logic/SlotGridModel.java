@@ -1,5 +1,6 @@
 package dev.leivur.ui.logic;
 
+import org.jetbrains.annotations.ApiStatus;
 import dev.leivur.ui.layout.Rect;
 
 import java.util.ArrayList;
@@ -10,6 +11,7 @@ import java.util.List;
  * Supports click-and-drag painting: pressing a cell advances its state, and dragging over other cells paints them
  * with that same new state. Cells can be disabled (never painted). Pure, no Minecraft classes.
  */
+@ApiStatus.Experimental
 public final class SlotGridModel {
     private final int columns;
     private final int rows;

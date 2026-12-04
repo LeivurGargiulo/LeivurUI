@@ -13,6 +13,7 @@
     "issues": "https://github.com/LeivurGargiulo/LeivurUI/issues"
   },
   "license": "MIT",
+  "icon": "assets/leivurui/icon.png",
   "environment": "client",
   "entrypoints": {
     "client": [

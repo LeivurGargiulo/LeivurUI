@@ -1,5 +1,6 @@
 package dev.leivur.ui.logic;
 
+import org.jetbrains.annotations.ApiStatus;
 import dev.leivur.ui.layout.Rect;
 import dev.leivur.ui.layout.Side;
 
@@ -8,6 +9,7 @@ import dev.leivur.ui.layout.Side;
  * The panel sits beside the window on the wanted side; when that side has no room it flips to the opposite one.
  * Only when neither side fits does it overlap the window, clamped inside the screen.
  */
+@ApiStatus.Experimental
 public final class OverlayGeometry {
     private OverlayGeometry() {
     }

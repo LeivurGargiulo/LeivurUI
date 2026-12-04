@@ -1,9 +1,11 @@
 package dev.leivur.ui.logic;
 
+import org.jetbrains.annotations.ApiStatus;
 import java.util.HashMap;
 import java.util.Map;
 
 /** Drops a repeat of the same toast key inside a cooldown, so a loop cannot spam the corner. Pure; time is passed in. */
+@ApiStatus.Experimental
 public final class ToastGate {
     private final long cooldownMs;
     private final Map<String, Long> last = new HashMap<>();

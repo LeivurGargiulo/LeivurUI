@@ -28,7 +28,7 @@ import java.util.function.IntSupplier;
 import java.util.function.Supplier;
 
 /** The built-in {@link ConfigEntry} types. Mods normally create them through {@link ConfigBuilder}. */
-public final class Entries {
+final class Entries {
     private Entries() {
     }
 

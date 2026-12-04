@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /** Turns entries + a search query into the flat list of rows a config screen shows. Pure logic. */
-public final class ConfigRows {
+final class ConfigRows {
     private ConfigRows() {
     }
 

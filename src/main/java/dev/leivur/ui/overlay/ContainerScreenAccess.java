@@ -1,11 +1,13 @@
 package dev.leivur.ui.overlay;
 
+import org.jetbrains.annotations.ApiStatus;
 import dev.leivur.ui.layout.Rect;
 import dev.leivur.ui.mixin.AbstractContainerScreenAccessor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.world.inventory.Slot;
 
 /** Read access to the window geometry and hovered slot of any container screen, through one shared mixin. */
+@ApiStatus.Experimental
 public final class ContainerScreenAccess {
     private ContainerScreenAccess() {
     }

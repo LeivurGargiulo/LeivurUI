@@ -1,9 +1,11 @@
 package dev.leivur.ui.logic;
 
+import org.jetbrains.annotations.ApiStatus;
 /**
  * Keyboard / gamepad focus over a grid of items laid out row by row (a plain list is one column).
  * Tab-style steps wrap around; arrow steps stop at the edges. Pure.
  */
+@ApiStatus.Experimental
 public final class FocusRing {
     private final int count;
     private final int columns;

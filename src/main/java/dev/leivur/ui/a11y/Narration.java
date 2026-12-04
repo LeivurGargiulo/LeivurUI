@@ -1,8 +1,10 @@
 package dev.leivur.ui.a11y;
 
+import org.jetbrains.annotations.ApiStatus;
 import net.minecraft.network.chat.Component;
 
 /** Builds the sentence a screen reader says for a control: "Label, type, state". Keeps wording consistent across widgets. */
+@ApiStatus.Experimental
 public final class Narration {
     private Narration() {
     }

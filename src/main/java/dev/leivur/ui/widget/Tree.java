@@ -1,5 +1,6 @@
 package dev.leivur.ui.widget;
 
+import org.jetbrains.annotations.ApiStatus;
 import dev.leivur.ui.layout.Rect;
 import dev.leivur.ui.logic.Paginator;
 import dev.leivur.ui.logic.Scroller;
@@ -17,6 +18,7 @@ import java.util.function.Consumer;
 import java.util.function.Function;
 
 /** Expandable tree. Click the arrow (or press Enter) to expand/collapse a branch, click a label to select it. */
+@ApiStatus.Experimental
 public final class Tree<T> extends RowsWidget<TreeModel.Row<T>> {
     private static final int INDENT = 12;
     private static final int PAD = 4;

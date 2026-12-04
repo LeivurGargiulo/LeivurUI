@@ -1,5 +1,6 @@
 package dev.leivur.ui.feedback;
 
+import org.jetbrains.annotations.ApiStatus;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.network.chat.Component;
@@ -15,6 +16,7 @@ import java.util.List;
  * button.setTooltip(Tooltips.builder().title("Quick stack").line("Moves matching items").good("Range: 8").hint("Shift: all").build());
  * }</pre>
  */
+@ApiStatus.Experimental
 public final class Tooltips {
     private Tooltips() {
     }

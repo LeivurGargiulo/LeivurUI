@@ -1,5 +1,6 @@
 package dev.leivur.ui.overlay;
 
+import org.jetbrains.annotations.ApiStatus;
 import dev.leivur.ui.layout.Rect;
 import dev.leivur.ui.layout.Side;
 import dev.leivur.ui.logic.OverlayGeometry;
@@ -37,6 +38,7 @@ import java.util.function.Predicate;
  *     .register();
  * }</pre>
  */
+@ApiStatus.Experimental
 public final class ContainerOverlay {
     private static final int PAD = 6;
 

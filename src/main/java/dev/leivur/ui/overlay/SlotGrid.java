@@ -1,5 +1,6 @@
 package dev.leivur.ui.overlay;
 
+import org.jetbrains.annotations.ApiStatus;
 import com.mojang.blaze3d.platform.InputConstants;
 import dev.leivur.ui.layout.Rect;
 import dev.leivur.ui.logic.FocusRing;
@@ -19,6 +20,7 @@ import net.minecraft.network.chat.Component;
  * press and drag across several to paint them all with the same state. Generalizes StashRange's lock grid: the mod maps
  * cells to slots and decides what the states mean.
  */
+@ApiStatus.Experimental
 public final class SlotGrid extends AbstractWidget {
     /** Draws one cell. {@code state} is the model state; {@code hovered} is true under the cursor. */
     @FunctionalInterface

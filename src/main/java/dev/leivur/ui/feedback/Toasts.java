@@ -1,5 +1,6 @@
 package dev.leivur.ui.feedback;
 
+import org.jetbrains.annotations.ApiStatus;
 import dev.leivur.ui.logic.ToastGate;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
@@ -10,6 +11,7 @@ import net.minecraft.network.chat.Component;
  * Pop-ups in the corner: info, success, warning, error. Each kind has a colored title with a symbol, so the meaning
  * does not depend on color alone. Repeats of the same text inside two seconds are dropped. Vanilla queues the rest.
  */
+@ApiStatus.Experimental
 public final class Toasts {
     public enum Kind {
         INFO("i", ChatFormatting.AQUA), SUCCESS("+", ChatFormatting.GREEN),
