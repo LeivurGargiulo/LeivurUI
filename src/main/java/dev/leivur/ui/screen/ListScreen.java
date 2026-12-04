@@ -41,6 +41,10 @@ public final class ListScreen<T> extends LeivurScreen {
     public record Filter<T>(Component label, List<FilterChoice<T>> choices) {
     }
 
+    /** A filter whose choices are read again every time the screen builds (folders that came and went). */
+    private record FilterSource<T>(Component label, Supplier<List<FilterChoice<T>>> choices) {
+    }
+
     public record BulkAction<T>(Component label, Consumer<List<T>> run) {
     }
 
@@ -51,7 +55,7 @@ public final class ListScreen<T> extends LeivurScreen {
     private final Function<T, String> searchText;
     private final ListView.Config<T> viewCfg;
     private final List<SortOption<T>> sorts;
-    private final List<Filter<T>> filters;
+    private final List<FilterSource<T>> filters;
     private final List<BulkAction<T>> bulk;
     private final List<ExtraButton> extras;
     private final boolean paged;
@@ -65,6 +69,8 @@ public final class ListScreen<T> extends LeivurScreen {
     private final Selection<String> selection;
     private final int[] filterIndex;
     private int sortIndex;
+    private final java.util.function.@Nullable IntConsumer onSort;
+    private final int extrasPerRow;
     private String query = "";
 
     private @Nullable ListView<T> view;
@@ -80,6 +86,9 @@ public final class ListScreen<T> extends LeivurScreen {
         this.filters = List.copyOf(b.filters);
         this.bulk = List.copyOf(b.bulk);
         this.extras = List.copyOf(b.extras);
+        this.onSort = b.onSort;
+        this.extrasPerRow = Math.max(1, b.extrasPerRow);
+        this.sortIndex = Math.max(0, Math.min(Math.max(0, b.sorts.size() - 1), b.initialSort));
         this.paged = b.paged;
         this.rowH = b.rowH;
         this.onCollapsed = b.onCollapsed;
@@ -107,7 +116,12 @@ public final class ListScreen<T> extends LeivurScreen {
         model.setQuery(query);
         if (!sorts.isEmpty()) model.setSort(sorts.get(sortIndex).comparator());
         Predicate<T> all = t -> true;
-        for (int i = 0; i < filters.size(); i++) all = all.and(filters.get(i).choices().get(filterIndex[i]).test());
+        for (int i = 0; i < filters.size(); i++) {
+            List<FilterChoice<T>> choices = filters.get(i).choices().get();
+            if (choices.isEmpty()) continue;
+            filterIndex[i] = Math.max(0, Math.min(choices.size() - 1, filterIndex[i]));
+            all = all.and(choices.get(filterIndex[i]).test());
+        }
         model.setFilter(all);
         selection.retainOnly(items.stream().map(viewCfg.idOf).toList());
         if (view != null) view.refreshRows();
@@ -153,14 +167,18 @@ public final class ListScreen<T> extends LeivurScreen {
             List<Dropdown.Option<Integer>> options = new ArrayList<>();
             for (int i = 0; i < sorts.size(); i++) options.add(new Dropdown.Option<>(sorts.get(i).label(), i));
             addRenderableWidget(Dropdown.button(this, r.x(), r.y(), r.w(), bh, Component.translatable("leivurui.list.sort"),
-                    options, sortIndex, i -> sortIndex = i));
+                    options, sortIndex, i -> {
+                        sortIndex = i;
+                        if (onSort != null) onSort.accept(i);
+                    }));
         }
         for (int f = 0; f < filters.size(); f++) {
             Rect r = cells.get(ci++);
-            Filter<T> filter = filters.get(f);
+            FilterSource<T> filter = filters.get(f);
+            List<FilterChoice<T>> choices = filter.choices().get();
             List<Dropdown.Option<Integer>> options = new ArrayList<>();
-            for (int i = 0; i < filter.choices().size(); i++) {
-                options.add(new Dropdown.Option<>(filter.choices().get(i).label(), i));
+            for (int i = 0; i < choices.size(); i++) {
+                options.add(new Dropdown.Option<>(choices.get(i).label(), i));
             }
             int fi = f;
             addRenderableWidget(Dropdown.button(this, r.x(), r.y(), r.w(), bh, Component.empty().append(filter.label())
@@ -172,13 +190,8 @@ public final class ListScreen<T> extends LeivurScreen {
 
         int footer2Y = l.footerY();
         int footer1Y = footer2Y - bh - 4;
-        int listTop = controlsY + bh + 6;
-        int listH = Math.max(rowH, footer1Y - 4 - listTop);
-        view = addRenderableWidget(new ListView<>(l.left(), listTop, l.width(), listH, rowH, paged, scroller, pager, model,
-                viewCfg));
-        setInitialFocus(view);
 
-        // Footer row 1: page buttons (paged mode), select toggle, bulk actions, extra buttons.
+        // Footer buttons: select toggle, bulk actions, extra buttons. They wrap onto rows above the first one.
         List<Component> labels = new ArrayList<>();
         List<Runnable> runs = new ArrayList<>();
         if (viewCfg.selection != null && !bulk.isEmpty()) {
@@ -203,6 +216,13 @@ public final class ListScreen<T> extends LeivurScreen {
             labels.add(e.label());
             runs.add(e.run());
         }
+        int footerRows = Math.max(1, (labels.size() + extrasPerRow - 1) / extrasPerRow);
+        int listTop = controlsY + bh + 6;
+        int listH = Math.max(rowH, footer1Y - (footerRows - 1) * (bh + 4) - 4 - listTop);
+        view = addRenderableWidget(new ListView<>(l.left(), listTop, l.width(), listH, rowH, paged, scroller, pager, model,
+                viewCfg));
+        setInitialFocus(view);
+
         int x = l.left();
         int pageW = 0;
         if (paged) {
@@ -216,15 +236,20 @@ public final class ListScreen<T> extends LeivurScreen {
             }).bounds(x + 22, footer1Y, 20, bh).build());
             pageW = 44 + 40;
         }
-        if (!labels.isEmpty()) {
-            Rect rest = new Rect(l.left() + pageW, footer1Y, l.width() - pageW, bh);
-            int[] w = new int[labels.size()];
+        for (int row = 0; row < footerRows; row++) {
+            int from = row * extrasPerRow;
+            int to = Math.min(labels.size(), from + extrasPerRow);
+            if (from >= to) break;
+            int y = footer1Y - row * (bh + 4);
+            int offset = row == 0 ? pageW : 0;
+            Rect rest = new Rect(l.left() + offset, y, l.width() - offset, bh);
+            int[] w = new int[to - from];
             java.util.Arrays.fill(w, 1);
             List<Rect> bc = Row.weighted(rest, gap, w);
-            for (int i = 0; i < labels.size(); i++) {
+            for (int i = from; i < to; i++) {
                 Runnable run = runs.get(i);
-                addRenderableWidget(Button.builder(labels.get(i), b -> run.run())
-                        .bounds(bc.get(i).x(), footer1Y, bc.get(i).w(), bh).build());
+                addRenderableWidget(Button.builder(labels.get(i), btn -> run.run())
+                        .bounds(bc.get(i - from).x(), y, bc.get(i - from).w(), bh).build());
             }
         }
         addDoneButton();
@@ -259,12 +284,15 @@ public final class ListScreen<T> extends LeivurScreen {
         private final Function<T, String> searchText;
         private final ListView.Config<T> cfg = new ListView.Config<>();
         private final List<SortOption<T>> sorts = new ArrayList<>();
-        private final List<Filter<T>> filters = new ArrayList<>();
+        private final List<FilterSource<T>> filters = new ArrayList<>();
         private final List<BulkAction<T>> bulk = new ArrayList<>();
         private final List<ExtraButton> extras = new ArrayList<>();
         private final Selection<String> selection = new Selection<>();
         private boolean paged;
         private int rowH = 22;
+        private int initialSort;
+        private java.util.function.@Nullable IntConsumer onSort;
+        private int extrasPerRow = Integer.MAX_VALUE;
         private @Nullable Function<T, String> groupOf;
         private @Nullable Comparator<String> groupOrder;
         private Function<String, Component> groupLabel = id -> Component.literal(id.isEmpty() ? "-" : id);
@@ -323,7 +351,26 @@ public final class ListScreen<T> extends LeivurScreen {
         }
 
         public Builder<T> filter(Filter<T> f) {
-            filters.add(f);
+            filters.add(new FilterSource<>(f.label(), f::choices));
+            return this;
+        }
+
+        /** Like {@link #filter} but the choices are asked again each time the screen is built. */
+        public Builder<T> filter(Component label, Supplier<List<FilterChoice<T>>> choices) {
+            filters.add(new FilterSource<>(label, choices));
+            return this;
+        }
+
+        /** Sort option (index in the order added) selected when the screen opens, and a callback when the user picks one. */
+        public Builder<T> sortState(int initial, java.util.function.IntConsumer onChange) {
+            this.initialSort = initial;
+            this.onSort = onChange;
+            return this;
+        }
+
+        /** At most this many extra buttons per footer row; more wrap onto extra rows above. */
+        public Builder<T> extrasPerRow(int n) {
+            this.extrasPerRow = n;
             return this;
         }
 

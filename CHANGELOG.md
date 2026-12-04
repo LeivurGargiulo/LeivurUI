@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.1.3
+- `ListScreen`: footer buttons wrap onto several rows (`extrasPerRow`), `sortState` (initial sort + callback), and filters whose choices are re-read on every build (`filter(label, supplier)`).
+
 ## 0.1.2
 - Added `ConfigBuilder.integer(...)`: a number box with a range (needed by the mod migrations).
 
