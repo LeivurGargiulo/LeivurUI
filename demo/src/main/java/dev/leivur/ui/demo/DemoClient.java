@@ -20,6 +20,7 @@ public class DemoClient implements ClientModInitializer {
         galleryKey = KeyMappingHelper.registerKeyMapping(
                 new KeyMapping("key." + MOD_ID + ".gallery", InputConstants.Type.KEYBOARD, InputConstants.KEY_G, category));
         ClientTickEvents.END_CLIENT_TICK.register(DemoClient::onTick);
+        DemoOverlays.register();
     }
 
     private static void onTick(Minecraft mc) {

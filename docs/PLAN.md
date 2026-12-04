@@ -71,7 +71,7 @@ Each phase ends with a build, tests green and a demo screen Lei can look at.
 - Structure widgets: `Table` (sortable columns), `Tree` (expand/collapse).
 - Demo: a "waypoints-like" list with fake data.
 
-### Phase 5 — Container overlays
+### Phase 5 — Container overlays (DONE; overlay owns its widgets and swallows clicks inside the panel)
 - `ContainerOverlay`: panel anchored to an `AbstractContainerScreen` (left, right, top, bottom). Does not overlap slots, and stays inside the screen at any GUI scale.
 - `SlotGrid`: generalization of `LockGrid` (per-slot state, click and drag painting).
 - `ContainerScreenAccess`: shared accessor mixin (leftPos/topPos/imageWidth/imageHeight).
