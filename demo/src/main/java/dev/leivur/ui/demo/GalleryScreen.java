@@ -189,7 +189,7 @@ public class GalleryScreen extends LeivurScreen {
         UiLayout l = layout();
         Rect area = contentArea();
         int bh = theme().buttonHeight();
-        int top = area.y() + bh + 8 + (bh + 4) * (tab == 4 || tab == 2 ? 1 : tab == 1 ? 3 : 5) + 4;
+        int top = area.y() + bh + 8 + (bh + 4) * (tab == 5 || tab == 2 ? 1 : tab == 1 ? 3 : 5) + 4;
         Rect below = new Rect(l.left(), top, l.width(), Math.max(0, area.bottom() - top));
         if (tab == 1) {
             List<String> shown = FRUIT.stream().filter(f -> Search.matches(search, f)).toList();
@@ -198,7 +198,7 @@ public class GalleryScreen extends LeivurScreen {
             g.text(font, "Picked: " + fruit + "   Color: #" + String.format("%06X", color), below.x(),
                     below.y() + 30, palette().text());
         }
-        if (tab == 4) {
+        if (tab == 5) {
             int gap = 12;
             int cellW = (below.w() - gap * 3) / 4;
             List<Swatch> sw = swatches();
