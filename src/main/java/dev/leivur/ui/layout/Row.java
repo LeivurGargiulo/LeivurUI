@@ -36,4 +36,24 @@ public final class Row {
         }
         return out;
     }
+
+    /**
+     * Fixed-width cells packed against the right edge of {@code area}, in the given order from right to left (the first
+     * width is the rightmost cell). Cells that do not fit are still returned, extending past the left edge.
+     */
+    public static List<Rect> rightAligned(Rect area, int gap, int... widths) {
+        List<Rect> out = new ArrayList<>(widths.length);
+        int right = area.right();
+        for (int w : widths) {
+            out.add(new Rect(right - w, area.y(), w, area.h()));
+            right -= w + gap;
+        }
+        return out;
+    }
+
+    /** Left edge of the free space left of right-aligned cells (the area's right when there are none). */
+    public static int freeRight(List<Rect> cells, Rect area, int gap) {
+        if (cells.isEmpty()) return area.right();
+        return cells.get(cells.size() - 1).x() - gap;
+    }
 }

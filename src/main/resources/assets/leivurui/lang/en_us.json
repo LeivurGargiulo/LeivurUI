@@ -3,5 +3,10 @@
   "leivurui.config.search": "Search options...",
   "leivurui.config.reset": "Reset to default",
   "leivurui.config.reset_all": "Reset all",
-  "leivurui.config.no_match": "No options match"
+  "leivurui.config.no_match": "No options match",
+  "leivurui.item_picker.title": "Pick an item or block",
+  "leivurui.list.sort": "Sort: ",
+  "leivurui.list.select": "Select",
+  "leivurui.list.done_selecting": "Cancel select",
+  "leivurui.list.empty": "Nothing to show"
 }

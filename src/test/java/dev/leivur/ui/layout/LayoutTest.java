@@ -137,4 +137,13 @@ class LayoutTest {
         assertTrue(content.bottom() <= l.footerY(), "content stops above the footer button");
         assertEquals(0, new UiLayout(854, 40, T).content(30, 28).h(), "never negative");
     }
+
+    @Test
+    void rightAlignedPacksFromTheRightEdge() {
+        List<Rect> cells = Row.rightAligned(new Rect(0, 5, 100, 20), 2, 20, 30);
+        assertEquals(new Rect(80, 5, 20, 20), cells.get(0));
+        assertEquals(new Rect(48, 5, 30, 20), cells.get(1));
+        assertEquals(46, Row.freeRight(cells, new Rect(0, 5, 100, 20), 2));
+        assertEquals(100, Row.freeRight(List.of(), new Rect(0, 5, 100, 20), 2));
+    }
 }

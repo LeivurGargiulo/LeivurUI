@@ -7,7 +7,7 @@ A shared GUI/UX library for Leivur's Minecraft mods (Fabric, Minecraft 26.3). Cl
 Thin layer over the vanilla widgets: a theme, layout helpers, reusable widgets, config screens, list/manager screens, dialogs and container overlays, all built from the GUI patterns repeated across the mods.
 
 ## Status
-Phase 3 done (ConfigBuilder + ConfigScreen + Mod Menu helper). Lists and dialogs land next. See [docs/PLAN.md](docs/PLAN.md).
+Phase 4 done (ListScreen/ListView, Table, Tree, dialogs, ItemPicker). Container overlays land next. See [docs/PLAN.md](docs/PLAN.md).
 
 ## Layout
 - `src/` is the library mod (`leivurui`).

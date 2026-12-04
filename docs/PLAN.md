@@ -63,7 +63,7 @@ Each phase ends with a build, tests green and a demo screen Lei can look at.
 - Replaces the OptionsScreen/SettingsScreen duplicated across 6 mods (migration is later, not in this plan).
 - Demo: a fake config with every option type.
 
-### Phase 4 — Lists and managers (OpenWaypoints style)
+### Phase 4 — Lists and managers (OpenWaypoints style) (DONE)
 - Logic (tested): `Paginator`, `Filter`, `Sorter`, `Selection` (multi-select, select mode), `TreeModel` (folders).
 - `ListView<T>`: scroll or paging, row renderer, search, sort cycle, folder filter, bulk select.
 - `ListScreen<T>`: ready-made screen on top of `ListView`.

@@ -1,6 +1,10 @@
 package dev.leivur.ui.demo;
 
 import com.mojang.blaze3d.platform.InputConstants;
+import dev.leivur.ui.dialog.ChoiceDialog;
+import dev.leivur.ui.dialog.ConfirmDialog;
+import dev.leivur.ui.dialog.ItemPicker;
+import dev.leivur.ui.dialog.TextPrompt;
 import dev.leivur.ui.layout.Column;
 import dev.leivur.ui.layout.Grid;
 import dev.leivur.ui.layout.Rect;
@@ -31,7 +35,7 @@ public class GalleryScreen extends LeivurScreen {
 
     private static final List<String> FRUIT = List.of("Apple", "Apricot", "Banana", "Blueberry", "Cherry", "Grape",
             "Lemon", "Mango", "Orange", "Peach", "Pear", "Plum", "Strawberry", "Watermelon");
-    private static final List<String> TAB_NAMES = List.of("Basics", "Pickers", "Config", "Theme");
+    private static final List<String> TAB_NAMES = List.of("Basics", "Pickers", "Config", "Lists", "Theme");
 
     // Demo state survives reopening so you can check that values persist.
     private static int tab = 0;
@@ -63,6 +67,7 @@ public class GalleryScreen extends LeivurScreen {
             case 0 -> basics(col, l.width(), bh);
             case 1 -> pickers(col, l.width(), bh);
             case 2 -> config(col, l.width(), bh);
+            case 3 -> lists(col, l.width(), bh);
             default -> theme(col, l.width(), bh);
         }
         addDoneButton();
@@ -108,6 +113,23 @@ public class GalleryScreen extends LeivurScreen {
                 b -> open(DemoConfig.screen(this))));
     }
 
+    private void lists(Column col, int w, int bh) {
+        Object[][] buttons = {
+                {"Waypoint manager (scroll)", (Runnable) () -> open(DemoLists.waypoints(this, false))},
+                {"Waypoint manager (paged)", (Runnable) () -> open(DemoLists.waypoints(this, true))},
+                {"Table + Tree", (Runnable) () -> open(new StructureScreen(this))},
+                {"Confirm dialog", (Runnable) () -> ConfirmDialog.open(this, "Delete everything", "This cannot be undone. Really delete all 14 waypoints?", "Delete", true, () -> { })},
+                {"Text prompt", (Runnable) () -> TextPrompt.open(this, "Name it", "My waypoint", v -> { })},
+                {"Choice dialog", (Runnable) () -> open(new ChoiceDialog<>(this, Component.literal("Export"), Component.literal("Where should it go?"),
+                        List.of(new ChoiceDialog.Choice<>(Component.literal("Clipboard"), "clip"), new ChoiceDialog.Choice<>(Component.literal("File"), "file")), v -> { }))},
+                {"Item picker", (Runnable) () -> open(new ItemPicker(this, id -> { }))},
+        };
+        for (Object[] b : buttons) {
+            Rect r = col.next(bh);
+            addRenderableWidget(Widgets.plain(r.x(), r.y(), w, Component.literal((String) b[0]), null, x -> ((Runnable) b[1]).run()));
+        }
+    }
+
     private void theme(Column col, int w, int bh) {
         Rect r = col.next(bh);
         addRenderableWidget(Widgets.plain(r.x(), r.y(), w, Component.literal("Theme: " + ThemeRegistry.current().id()), null,
@@ -133,7 +155,7 @@ public class GalleryScreen extends LeivurScreen {
         UiLayout l = layout();
         Rect area = contentArea();
         int bh = theme().buttonHeight();
-        int top = area.y() + bh + 8 + (bh + 4) * (tab == 3 || tab == 2 ? 1 : tab == 1 ? 3 : 5) + 4;
+        int top = area.y() + bh + 8 + (bh + 4) * (tab == 4 || tab == 2 ? 1 : tab == 1 ? 3 : 5) + 4;
         Rect below = new Rect(l.left(), top, l.width(), Math.max(0, area.bottom() - top));
         if (tab == 1) {
             List<String> shown = FRUIT.stream().filter(f -> Search.matches(search, f)).toList();
@@ -142,7 +164,7 @@ public class GalleryScreen extends LeivurScreen {
             g.text(font, "Picked: " + fruit + "   Color: #" + String.format("%06X", color), below.x(),
                     below.y() + 30, palette().text());
         }
-        if (tab == 3) {
+        if (tab == 4) {
             int gap = 12;
             int cellW = (below.w() - gap * 3) / 4;
             List<Swatch> sw = swatches();
