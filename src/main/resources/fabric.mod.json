@@ -18,6 +18,9 @@
   "entrypoints": {
     "client": [
       "dev.leivur.ui.LeivurUIClient"
+    ],
+    "modmenu": [
+      "dev.leivur.ui.settings.LeivurUIModMenu"
     ]
   },
   "mixins": [

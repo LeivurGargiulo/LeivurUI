@@ -95,6 +95,12 @@ screen at any GUI scale and swallows clicks inside it (so they never drop the ca
 per-cell state; clicking advances it, dragging paints. `ContainerScreenAccess.window(screen)` /
 `hoveredSlot(screen)` / `slotRect(screen, slot)` read the container geometry through one shared mixin.
 
+### Screen buttons (`ScreenButtons`)
+```java
+ScreenButtons.add(screen, "mymod:sort", Component.literal("Sort"), button, () -> new int[]{x, y});
+```
+Adds the button unless the player hid it, places it at `defaultPos` (asked every frame) plus the player's offset, and lets them drag it with the right mouse button. Manage everything in Mod Menu, LeivurUI, "Screen buttons". `ContainerOverlay.builder(...).id("mymod:panel")` gives panels the same behaviour (drag by the title).
+
 ## Toasts and tooltips (`feedback/`)
 
 ```java

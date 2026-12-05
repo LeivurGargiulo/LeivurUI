@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0
+- `ScreenButtons.add(screen, id, name, button, defaultPos)`: buttons a mod adds to vanilla screens can be hidden and dragged (hold right click on the button). Choices are saved in `config/leivurui-buttons.txt`, as an offset from the default spot, so they follow the window (recipe book).
+- `ContainerOverlay.builder(...).id("modid:name")`: same for overlay panels (drag by the title, hide).
+- Mod Menu, LeivurUI: "Screen buttons" screen to show/hide each button and reset positions.
+- Pure logic: `ButtonPrefs`, `ButtonPlacement` (tests included).
+
 ## 0.1.9
 - `environment` is `*` so mods that run on servers too (ChestToShulker, StashRange) can `depends` on it. The entrypoint and the mixins stay client-only; nothing of the library runs on a dedicated server.
 

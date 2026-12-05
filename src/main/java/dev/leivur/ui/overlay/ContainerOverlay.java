@@ -3,6 +3,8 @@ package dev.leivur.ui.overlay;
 import org.jetbrains.annotations.ApiStatus;
 import dev.leivur.ui.layout.Rect;
 import dev.leivur.ui.layout.Side;
+import dev.leivur.ui.logic.ButtonPlacement;
+import dev.leivur.ui.logic.ButtonPrefs;
 import dev.leivur.ui.logic.OverlayGeometry;
 import dev.leivur.ui.theme.Palette;
 import dev.leivur.ui.theme.ThemeRegistry;
@@ -59,6 +61,7 @@ public final class ContainerOverlay {
         private int contentH = 60;
         private int gap = 4;
         private int along = 0;
+        private String id;
         private Predicate<AbstractContainerScreen<?>> filter = s -> true;
         private Content content = (inner, add) -> { };
 
@@ -89,6 +92,15 @@ public final class ContainerOverlay {
             return this;
         }
 
+        /**
+         * Stable id ({@code modid:name}). With an id the player can hide the panel and drag it by its title
+         * (right mouse button), and it is listed in Mod Menu, LeivurUI, "Screen buttons".
+         */
+        public Builder id(String id) {
+            this.id = id;
+            return this;
+        }
+
         public Builder appliesTo(Predicate<AbstractContainerScreen<?>> filter) {
             this.filter = filter;
             return this;
@@ -103,7 +115,12 @@ public final class ContainerOverlay {
         public void register() {
             Builder cfg = this;
             ScreenEvents.AFTER_INIT.register((client, screen, w, h) -> {
-                if (screen instanceof AbstractContainerScreen<?> cs && cfg.filter.test(cs)) new Instance(cfg, cs).attach();
+                if (!(screen instanceof AbstractContainerScreen<?> cs) || !cfg.filter.test(cs)) return;
+                if (cfg.id != null) {
+                    ScreenButtons.known(cfg.id, cfg.title);
+                    if (!ButtonStore.prefs().isEnabled(cfg.id)) return;
+                }
+                new Instance(cfg, cs).attach();
             });
         }
     }
@@ -116,6 +133,9 @@ public final class ContainerOverlay {
         private Rect panel = new Rect(0, 0, 0, 0);
         private AbstractWidget dragging;
         private AbstractWidget focused;
+        private boolean movingPanel;
+        private int grabX;
+        private int grabY;
 
         Instance(Builder cfg, AbstractContainerScreen<?> screen) {
             this.cfg = cfg;
@@ -134,8 +154,14 @@ public final class ContainerOverlay {
         private void layout() {
             int w = cfg.contentW + PAD * 2;
             int h = cfg.contentH + PAD * 2 + titleHeight();
-            Rect next = OverlayGeometry.place(ContainerScreenAccess.window(screen), screen.width, screen.height,
+            Rect placed = OverlayGeometry.place(ContainerScreenAccess.window(screen), screen.width, screen.height,
                     cfg.side, w, h, cfg.gap, cfg.along).rect();
+            Rect next = placed;
+            if (cfg.id != null) {
+                ButtonPrefs prefs = ButtonStore.prefs();
+                int[] p = ButtonPlacement.place(placed.x(), placed.y(), prefs.dx(cfg.id), prefs.dy(cfg.id), w, h, screen.width, screen.height);
+                next = new Rect(p[0], p[1], w, h);
+            }
             int dx = next.x() - panel.x();
             int dy = next.y() - panel.y();
             panel = next;
@@ -174,6 +200,13 @@ public final class ContainerOverlay {
 
         /** Returns false (swallow) for anything inside the panel. */
         private boolean click(MouseButtonEvent e) {
+            if (cfg.id != null && e.button() == InputConstants.MOUSE_BUTTON_RIGHT && panel.contains(e.x(), e.y())
+                    && e.y() < panel.y() + PAD + Math.max(titleHeight(), PAD)) {
+                movingPanel = true;
+                grabX = (int) e.x() - panel.x();
+                grabY = (int) e.y() - panel.y();
+                return false;
+            }
             if (!panel.contains(e.x(), e.y())) {
                 setFocus(null);
                 return true;
@@ -191,12 +224,27 @@ public final class ContainerOverlay {
         }
 
         private boolean drag(MouseButtonEvent e, double dx, double dy) {
+            if (movingPanel) {
+                Rect win = ContainerScreenAccess.window(screen);
+                int w = cfg.contentW + PAD * 2;
+                int h = cfg.contentH + PAD * 2 + titleHeight();
+                Rect placed = OverlayGeometry.place(win, screen.width, screen.height, cfg.side, w, h, cfg.gap, cfg.along).rect();
+                int[] off = ButtonPlacement.offsetFor((int) e.x() - grabX, (int) e.y() - grabY, placed.x(), placed.y(), w, h,
+                        screen.width, screen.height);
+                ButtonStore.prefs().setOffset(cfg.id, off[0], off[1]);
+                return false;
+            }
             if (dragging == null) return true;
             dragging.mouseDragged(e, dx, dy);
             return false;
         }
 
         private boolean release(MouseButtonEvent e) {
+            if (movingPanel) {
+                movingPanel = false;
+                ButtonStore.save();
+                return false;
+            }
             if (dragging == null) return true;
             dragging.mouseReleased(e);
             dragging = null;
