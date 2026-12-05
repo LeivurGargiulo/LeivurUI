@@ -21,6 +21,9 @@
     ],
     "modmenu": [
       "dev.leivur.ui.settings.LeivurUIModMenu"
+    ],
+    "invmove": [
+      "dev.leivur.ui.compat.InvMoveCompat"
     ]
   },
   "mixins": [
@@ -36,6 +39,7 @@
     "fabric-api": "*"
   },
   "suggests": {
-    "modmenu": "*"
+    "modmenu": "*",
+    "invmove": "*"
   }
 }

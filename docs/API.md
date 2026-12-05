@@ -127,3 +127,7 @@ consistent "label, type, state" sentences. Gamepad navigation uses vanilla's foc
 No Minecraft imports, unit tested: `Paginator`, `Scroller`, `Selection`, `ListModel`, `TreeModel`, `TableModel`,
 `SliderMapping`, `DropdownModel`, `Hsv`, `TabModel`, `Search`, `OverlayGeometry`, `SlotGridModel`, `FocusRing`,
 `ScaleHelper`, `ToastGate`.
+
+## InvMove compatibility
+
+With [InvMove](https://github.com/PieKing1215/InvMove) installed, LeivurUI registers an addon module (`compat/InvMoveModule`, entrypoint `invmove`). Settings are in InvMove's config, Movement tab, "LeivurUI": player inventory (on by default), containers that have a LeivurUI panel or button (off), LeivurUI screens (off). Nothing loads without InvMove.

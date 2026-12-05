@@ -177,6 +177,7 @@ public final class ContainerOverlay {
             // Place first, then build: the widgets are created directly in their final position.
             layout();
             cfg.content.build(inner(), widgets::add);
+            Decorated.mark(screen, () -> focused instanceof EditBox);
 
             ScreenEvents.beforeExtract(screen).register((s, g, mx, my, d) -> layout());
             ScreenEvents.afterExtract(screen).register((s, g, mx, my, d) -> draw(g, mx, my, d));

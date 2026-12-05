@@ -19,5 +19,8 @@
   "leivurui.narrator.cell": "column %s, row %s, state %s",
   "leivurui.narrator.list": "List, %s rows",
   "leivurui.narrator.tab": "Tab %s of %s",
-  "leivurui.narrator.hex": "hex"
+  "leivurui.narrator.hex": "hex",
+  "leivurui.invmove.inventory": "Player inventory",
+  "leivurui.invmove.containers": "Chests and other containers",
+  "leivurui.invmove.screens": "LeivurUI screens"
 }

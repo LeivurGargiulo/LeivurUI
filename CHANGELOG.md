@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.2.2
+- InvMove compatibility (optional): LeivurUI adds a "LeivurUI" module in InvMove's Movement tab. By default movement only works in the player inventory; containers with a LeivurUI panel or button, and LeivurUI's own screens, stop movement. Each one can be switched on. A focused LeivurUI text box always stops movement.
+
 ## 0.2.0
 - `ScreenButtons.add(screen, id, name, button, defaultPos)`: buttons a mod adds to vanilla screens can be hidden and dragged (hold right click on the button). Choices are saved in `config/leivurui-buttons.txt`, as an offset from the default spot, so they follow the window (recipe book).
 - `ContainerOverlay.builder(...).id("modid:name")`: same for overlay panels (drag by the title, hide).

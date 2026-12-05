@@ -12,6 +12,12 @@ repositories {
     maven("https://maven.terraformersmc.com/releases/") {
         content { includeGroupAndSubgroups("com.terraformersmc") }
     }
+    maven("https://api.modrinth.com/maven") {
+        content { includeGroup("maven.modrinth") }
+    }
+    maven("https://maven.shedaniel.me/") {
+        content { includeGroupAndSubgroups("me.shedaniel") }
+    }
 }
 
 dependencies {
@@ -22,6 +28,8 @@ dependencies {
     implementation("net.fabricmc:fabric-loader:${property("deps.fabric_loader")}")
     implementation("net.fabricmc.fabric-api:fabric-api:${property("deps.fabric_api")}")
     compileOnly("com.terraformersmc:modmenu:${property("deps.modmenu")}")
+    compileOnly("maven.modrinth:invmove:${property("deps.invmove")}")
+    compileOnly("me.shedaniel.cloth:cloth-config-fabric:${property("deps.cloth_config")}") // InvMove's Module API mentions its types
 }
 
 java {

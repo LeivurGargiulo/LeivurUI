@@ -19,5 +19,8 @@
   "leivurui.narrator.cell": "columna %s, fila %s, estado %s",
   "leivurui.narrator.list": "Lista, %s filas",
   "leivurui.narrator.tab": "Pestaña %s de %s",
-  "leivurui.narrator.hex": "hexadecimal"
+  "leivurui.narrator.hex": "hexadecimal",
+  "leivurui.invmove.inventory": "Inventario del jugador",
+  "leivurui.invmove.containers": "Cofres y otros contenedores",
+  "leivurui.invmove.screens": "Pantallas de LeivurUI"
 }
