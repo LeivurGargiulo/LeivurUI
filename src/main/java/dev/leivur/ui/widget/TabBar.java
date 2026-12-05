@@ -88,7 +88,7 @@ public final class TabBar extends AbstractWidget {
 
     @Override
     protected void updateWidgetNarration(NarrationElementOutput out) {
-        out.add(NarratedElementType.TITLE, Component.literal("Tab " + (model.selected() + 1) + " of " + labels.size())
+        out.add(NarratedElementType.TITLE, Component.translatable("leivurui.narrator.tab", model.selected() + 1, labels.size())
                 .append(": ").append(labels.get(model.selected())));
     }
 }

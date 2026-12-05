@@ -15,5 +15,9 @@
   "leivurui.buttons.empty": "Open an inventory or chest once so buttons show up here",
   "leivurui.buttons.reset_one": "Reset position: %s",
   "leivurui.buttons.reset_all": "Reset all buttons",
-  "leivurui.buttons.reset_all_confirm": "Show every button and put them all back where they started?"
+  "leivurui.buttons.reset_all_confirm": "Show every button and put them all back where they started?",
+  "leivurui.narrator.cell": "column %s, row %s, state %s",
+  "leivurui.narrator.list": "List, %s rows",
+  "leivurui.narrator.tab": "Tab %s of %s",
+  "leivurui.narrator.hex": "hex"
 }

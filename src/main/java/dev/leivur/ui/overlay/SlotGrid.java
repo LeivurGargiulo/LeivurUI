@@ -120,8 +120,7 @@ public final class SlotGrid extends AbstractWidget {
         out.add(NarratedElementType.TITLE, Component.literal(model.columns() + " by " + model.rows() + " slot grid"));
         int i = focus.index();
         if (i >= 0) {
-            out.add(NarratedElementType.POSITION, Component.literal("column " + (i % model.columns() + 1)
-                    + ", row " + (i / model.columns() + 1) + ", state " + model.get(i)));
+            out.add(NarratedElementType.POSITION, Component.translatable("leivurui.narrator.cell", i % model.columns() + 1, i / model.columns() + 1, String.valueOf(model.get(i))));
         }
     }
 }

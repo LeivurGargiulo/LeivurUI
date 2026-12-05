@@ -287,7 +287,7 @@ public abstract class RowsWidget<R> extends AbstractWidget {
 
     @Override
     protected void updateWidgetNarration(NarrationElementOutput out) {
-        out.add(NarratedElementType.TITLE, Component.literal("List, " + rows.size() + " rows"));
+        out.add(NarratedElementType.TITLE, Component.translatable("leivurui.narrator.list", rows.size()));
         if (cursor >= 0 && cursor < rows.size()) {
             out.add(NarratedElementType.POSITION, Narration.position(cursor, rows.size()));
             Component text = describe(rows.get(cursor));

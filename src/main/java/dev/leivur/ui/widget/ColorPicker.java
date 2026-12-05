@@ -88,7 +88,7 @@ public final class ColorPicker extends Screen {
         panelX = (width - panelW) / 2;
         panelY = Math.max(4, (height - panelH) / 2);
         int rowY = squareY() + SQUARE + 8;
-        hex = new EditBox(font, squareX() + 24, rowY, SQUARE + GAP + HUE_W - 24, 20, Component.literal("hex"));
+        hex = new EditBox(font, squareX() + 24, rowY, SQUARE + GAP + HUE_W - 24, 20, Component.translatable("leivurui.narrator.hex"));
         hex.setMaxLength(7);
         hex.setValue(Hsv.formatHex(rgb()));
         hex.setResponder(text -> {
